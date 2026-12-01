@@ -1,12 +1,207 @@
 {
  "kumppanit": [
   {
+   "koodi": "amatoori",
+   "nimi": "Amatöörikalastaja",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "antsa",
+   "nimi": "Antti Heinonen (antsa)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "automania",
+   "nimi": "Automania",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "banaani",
+   "nimi": "Jäätynyt Banaani (Tytti)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
    "koodi": "eramaankulkijat",
    "nimi": "Erämaiden Kulkijat",
    "malli": "alennus",
    "aktiivinen": true,
    "kautta_nimi": "Erämaiden Kulkijoiden"
+  },
+  {
+   "koodi": "faijatjuoksee",
+   "nimi": "Faijat juoksee (Jaakko Perälä, Juha ja Jaakko Sorvisto)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "havuhattu",
+   "nimi": "Havuhattu (Otto Kronqvist ja Joonas Vaarala)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "kalastaja",
+   "nimi": "Kalastaja",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "kalastus",
+   "nimi": "Kalast.us",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "keisarit",
+   "nimi": "Erämaankeisarit",
+   "malli": "alennus",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "kommando",
+   "nimi": "Kokovartalokommando (Joonas Talka)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "manaatti",
+   "nimi": "Manaatti",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "meihemi",
+   "nimi": "MEIHEMI",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "mieskin",
+   "nimi": "MIESKIN (Juri Silvennoinen)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "mokkipodi",
+   "nimi": "Mökkipodi (Veera Kinnunen ja Pia Alapeteri)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "onkimassa",
+   "nimi": "Unelmia onkimassa (Esko Asikainen ja Juhana)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "redwine",
+   "nimi": "Red Wine Renovation",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "ruthless",
+   "nimi": "Ruthless Fishing (Joonas Väntti)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "sahkoautomiehet",
+   "nimi": "Sähköautomiehet (Antti Rantanen ja Janne Tapio)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "saunamaailmalla",
+   "nimi": "Sauna Maailmalla (Kati Niemi)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "snopari",
+   "nimi": "Team Snöpäri",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "suvilassa",
+   "nimi": "Suvilassa (Henna ja Janne)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "testi-claude",
+   "nimi": "Testi (ei oikea)",
+   "malli": "provisio",
+   "aktiivinen": false,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "testi-malli2",
+   "nimi": "Testi Malli2",
+   "malli": "alennus",
+   "aktiivinen": false,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "timpuri",
+   "nimi": "Timpurilta Talo (Mikko Merelä)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "vapaallajalalla",
+   "nimi": "Vapaalla jalalla (Oskari Reinman)",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
+  },
+  {
+   "koodi": "wiljami",
+   "nimi": "Wiljami Raatikainen",
+   "malli": "provisio",
+   "aktiivinen": true,
+   "kautta_nimi": null
   }
  ],
- "alennuskoodit": []
+ "alennuskoodit": [
+  {
+   "code": "HUUMORI5",
+   "discount_type": "percent",
+   "discount_value": 5,
+   "is_active": false
+  },
+  {
+   "code": "PALAA10",
+   "discount_type": "percent",
+   "discount_value": 10,
+   "is_active": false
+  }
+ ]
 }
