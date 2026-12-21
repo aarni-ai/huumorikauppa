@@ -24,6 +24,7 @@ import { christmasDeadlinePage } from "./christmasDeadlinePage";
 import { LAHJAHAKU_TEEMAT_A } from "./blogLahjaHaut2026A";
 import { LAHJAHAKU_TEEMAT_B } from "./blogLahjaHaut2026B";
 import { KEVAT2027_TEEMAT } from "./blogKevat2027";
+import { KEVAT2027B_TEEMAT } from "./blogKevat2027b";
 import { AMMATTI, ELAKE, HARRASTUS, isCityProduct, MEEMI, SUOMI, SUOMI_MEEMIT, TONNIN_SETELI_PATH, theme } from "./themes";
 
 /** Valinnan tarvitsemat tuotekentät (sama muoto kuin use-products.ts ja normalizeProducts). */
@@ -213,6 +214,20 @@ export const BLOG_PRODUCT_THEMES = {
     heading: "Hauskat lahjat 50-vuotiaalle",
     filters: [getLandingPage("/lahjat/50-vuotiaalle-miehelle")!.filter, getLandingPage("/lahjat/50-vuotiaalle-naiselle")!.filter],
     related: ["/lahjat/50-vuotiaalle-naiselle", "/lahjat/60-vuotiaalle-miehelle", "/syntymapaivalahjat"],
+  },
+  // 2026-12-22: 30v- ja 40v-artikkelit (src/data/blogKevat2027b.ts), painotus naiselle; miesten sivut related-listassa.
+  ika30: {
+    href: "/lahjat/30-vuotiaalle-miehelle",
+    name: "Lahjat 30-vuotiaalle",
+    heading: "Hauskat 30v lahjat",
+    filters: [theme(/(?<![0-9])30v/, /30 vuotta/, /30-vuotiaalle/)],
+    related: ["/hauskat-lahjat-naiselle", "/lahjat/siskolle", "/syntymapaivalahjat"],
+  },
+  ika40: {
+    href: "/40-vuotislahja",
+    name: "40-vuotislahja",
+    heading: "Hauskat 40v lahjat",
+    related: ["/lahjat/40-vuotiaalle-miehelle", "/hauskat-lahjat-naiselle", "/syntymapaivalahjat"],
   },
   miesIat: {
     href: "/hauskat-lahjat-miehelle",
@@ -494,6 +509,15 @@ export const BLOG_PRODUCT_THEMES = {
     filters: [OMA_TEKSTI, theme(/tiimipelaaja/), JOULU, AMMATTI],
     related: ["/ammattipaidat", "/lahjat/tyokaverille", "/joululahja-tyokaverille", "/polttari-lahjat"],
   },
+  // 2026-12-22: abipaidat-artikkeli (src/data/blogKevat2027b.ts). Ryhmätilaus on sivulla /abipaidat; tuotekortit
+  // ovat oman tekstin paitoja, ei joulutuotteita.
+  abit: {
+    href: "/abipaidat",
+    name: "Abipaidat",
+    heading: "Paidat omalla tekstillä",
+    filters: [RYHMAPAITA, OMA_TEKSTI],
+    related: ["/ryhmatilaukset", "/polttari-lahjat", "/kategoria/t-paidat"],
+  },
   // 1.11.2026: yritysten hakuoppaat (src/data/blogYritysHaut2026.ts): tuotekortit ja linkki sivulle /yritykset.
   yritykset: {
     href: "/yritykset",
@@ -681,6 +705,8 @@ export const BLOG_POST_THEMES: Record<string, BlogThemeKey> = {
   ...(LAHJAHAKU_TEEMAT_B as Record<string, BlogThemeKey>),
   // Kevätkausi 2027 (2026-12-21).
   ...(KEVAT2027_TEEMAT as Record<string, BlogThemeKey>),
+  // Kevätkausi 2027, toinen erä (2026-12-22).
+  ...(KEVAT2027B_TEEMAT as Record<string, BlogThemeKey>),
 };
 
 export function getBlogProductTheme(slug: string): BlogProductTheme {

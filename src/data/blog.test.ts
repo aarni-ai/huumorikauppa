@@ -21,6 +21,7 @@ import { PIILOTETUT_KATEGORIAT } from "@/lib/hiddenCategories";
 // Ei mukeja. Päivitä, kun tuotevalikoima muuttuu. 28.10.2026: lisätty 27.10.2026 julkaistut joulu- ja eläkepaidat.
 // 28.10.2026: lisätty /api/products-listan joulu- ja pikkujoulupaidat, joita listalla ei vielä ollut.
 import productSlugs from "@/test/fixtures/productSlugs.json";
+import { ABIKAUPUNKI_SLUGIT } from "./abikaupungit/polut";
 import type { BlogPost } from "@/types/blog";
 import { buildBlogPostJsonLd } from "@/lib/blogJsonLd";
 import { LANDING_PATHS, LANDING_REDIRECTS } from "./landingRoutes";
@@ -50,6 +51,8 @@ const dynamicRoutes: Record<string, Set<string>> = {
   harrastus: new Set(hobbies.map((h) => h.slug)),
   kaupunki: new Set(municipalities.map((m) => m.slug)),
   murre: new Set(dialects.map((d) => d.slug)),
+  // Abipaitojen kaupunkisivut /abipaidat/:kaupunki (2026-12-22).
+  abipaidat: new Set<string>(ABIKAUPUNKI_SLUGIT),
 };
 
 function resolves(href: string): boolean {
@@ -154,27 +157,27 @@ describe("blogi: palautetut artikkelit ja niiden uudet vastinparit", () => {
 describe("blogi: joulun 2026 oppaat", () => {
   it("oppaita on 10 ja ne ovat mukana blogPosts-listassa", () => {
     expect(jouluOppaat2026).toHaveLength(10);
-    for (const post of jouluOppaat2026) expect(blogPosts).toContain(post);
+    for (const post of jouluOppaat2026) expect(blogPosts.map((b) => b.slug)).toContain(post.slug); // "Lue myös" -osio (blogLueMyos.ts) tekee uuden olion
   });
 
   it("lisäoppaita on 6, ne ovat mukana blogPosts-listassa ja julkaistu 26.10.2026", () => {
     expect(jouluOppaat2026Lisa).toHaveLength(6);
     for (const post of jouluOppaat2026Lisa) {
-      expect(blogPosts).toContain(post);
+      expect(blogPosts.map((b) => b.slug)).toContain(post.slug); // "Lue myös" -osio (blogLueMyos.ts) tekee uuden olion
       expect(post.publishedAt).toBe("2026-10-26");
     }
   });
 
   it("lisäoppaat eivät käytä olemassa olevien artikkelien slugeja", () => {
-    const muut = new Set(blogPosts.filter((p) => !jouluOppaat2026Lisa.includes(p)).map((p) => p.slug));
+    const muut = new Set(blogPosts.filter((p) => !jouluOppaat2026Lisa.some((o) => o.slug === p.slug)).map((p) => p.slug));
     for (const post of jouluOppaat2026Lisa) expect(muut.has(post.slug), post.slug).toBe(false);
   });
 
   it("sesonkioppaita on 8 (7 julkaistu, 1 odottaa sähköpostia), ne ovat mukana blogPosts-listassa, julkaistu 28.10.2026 ja uusilla slugeilla", () => {
     expect(sesonkiOppaat2026.length + ODOTTAA_SAHKOPOSTIA.size).toBe(8);
-    const muut = new Set(blogPosts.filter((p) => !sesonkiOppaat2026.includes(p)).map((p) => p.slug));
+    const muut = new Set(blogPosts.filter((p) => !sesonkiOppaat2026.some((o) => o.slug === p.slug)).map((p) => p.slug));
     for (const post of sesonkiOppaat2026) {
-      expect(blogPosts).toContain(post);
+      expect(blogPosts.map((b) => b.slug)).toContain(post.slug); // "Lue myös" -osio (blogLueMyos.ts) tekee uuden olion
       expect(post.publishedAt).toBe("2026-10-28");
       expect(muut.has(post.slug), post.slug).toBe(false);
     }
@@ -261,13 +264,13 @@ describe("blogi: rakenteinen data", () => {
 });
 
 describe("blogi: joulun ja pikkujoulun hakuoppaat 28.10.2026", () => {
-  const muut = blogPosts.filter((p) => !jouluHakuOppaat2026.includes(p));
+  const muut = blogPosts.filter((p) => !jouluHakuOppaat2026.some((o) => o.slug === p.slug));
 
   it("oppaita on 10, ne ovat blogPosts-listassa, julkaistu 28.10.2026 ja uusilla slugeilla", () => {
     expect(jouluHakuOppaat2026).toHaveLength(10);
     const vanhat = new Set(muut.map((p) => p.slug));
     for (const post of jouluHakuOppaat2026) {
-      expect(blogPosts).toContain(post);
+      expect(blogPosts.map((b) => b.slug)).toContain(post.slug); // "Lue myös" -osio (blogLueMyos.ts) tekee uuden olion
       expect(post.publishedAt).toBe("2026-10-28");
       expect(vanhat.has(post.slug), post.slug).toBe(false);
     }
@@ -347,9 +350,9 @@ describe("blogi: yritysten hakuoppaat 1.11.2026", () => {
   it("oppaita on 5, ne ovat blogPosts-listassa ja niillä on dokumentoitu hakusana ensimmäisenä tagina", () => {
     expect(yritysHakuOppaat2026).toHaveLength(5);
     expect(Object.keys(YRITYSHAKUSANAT).sort()).toEqual(yritysHakuOppaat2026.map((p) => p.slug).sort());
-    const muut = new Set(blogPosts.filter((p) => !yritysHakuOppaat2026.includes(p)).map((p) => p.slug));
+    const muut = new Set(blogPosts.filter((p) => !yritysHakuOppaat2026.some((o) => o.slug === p.slug)).map((p) => p.slug));
     for (const post of yritysHakuOppaat2026) {
-      expect(blogPosts).toContain(post);
+      expect(blogPosts.map((b) => b.slug)).toContain(post.slug); // "Lue myös" -osio (blogLueMyos.ts) tekee uuden olion
       expect(muut.has(post.slug), post.slug).toBe(false);
       const sana = YRITYSHAKUSANAT[post.slug];
       expect(post.tags[0], post.slug).toBe(sana);
@@ -404,10 +407,10 @@ describe("blogi: lahjahaut 2.11.2026", () => {
 
   it("artikkeleita on 6, ne ovat blogPosts-listassa uusilla slugeilla, hakusana ensimmäisenä tagina ja teema olemassa", () => {
     expect(oppaat).toHaveLength(6);
-    const muut = new Set(blogPosts.filter((p) => !oppaat.includes(p)).map((p) => p.slug));
+    const muut = new Set(blogPosts.filter((p) => !oppaat.some((o) => o.slug === p.slug)).map((p) => p.slug));
     expect(Object.keys(hakusanat).sort()).toEqual(oppaat.map((p) => p.slug).sort());
     for (const post of oppaat) {
-      expect(blogPosts).toContain(post);
+      expect(blogPosts.map((b) => b.slug)).toContain(post.slug); // "Lue myös" -osio (blogLueMyos.ts) tekee uuden olion
       expect(muut.has(post.slug), post.slug).toBe(false);
       expect(post.publishedAt).toBe("2026-11-02");
       expect(post.tags[0], post.slug).toBe(hakusanat[post.slug]);

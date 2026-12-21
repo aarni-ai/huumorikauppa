@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SEOHead } from "@/components/SEOHead";
+import { AbiTilausohje } from "@/components/AbiTilausohje";
 import { RyhmaSuunnittelija } from "@/components/RyhmaSuunnittelija";
 import { usePrerenderReady } from "@/hooks/use-prerender-ready";
 import { buildFaqJsonLd } from "@/seo/structuredData";
@@ -36,6 +37,7 @@ const RyhmaPaitaPage = () => {
         {sivu.intro.map((p, i) => <p key={p} className={i === 0 ? "text-lg text-foreground font-medium" : undefined}>{p}</p>)}
       </div>
 
+      {sivu.tyyppi === "abi" && <AbiTilausohje />}
       <section id="suunnittele" aria-label="Suunnittele ryhmäpaita" className="mb-12 scroll-mt-24">
         <RyhmaSuunnittelija key={sivu.path} sivu={sivu} />
       </section>

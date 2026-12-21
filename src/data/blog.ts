@@ -7,11 +7,14 @@ import { yritysHakuOppaat2026 } from "./blogYritysHaut2026";
 import { lahjaHakuOppaat2026A } from "./blogLahjaHaut2026A";
 import { lahjaHakuOppaat2026B } from "./blogLahjaHaut2026B";
 import { kevatOppaat2027 } from "./blogKevat2027";
+import { kevatOppaat2027b } from "./blogKevat2027b";
+import { LUE_MYOS, lueMyosOsio } from "./blogLueMyos";
 import { ILMAINEN_RAJA_TEKSTI, TOIMITUSAIKA_TEKSTI, TOIMITUSMAKSU_TEKSTI } from "@/config/toimitus";
 import { jouluLause } from "./tilauspaivat";
 import { HINTA } from "./hintatekstit";
 
-export const blogPosts: BlogPost[] = [
+const kaikkiArtikkelit: BlogPost[] = [
+  ...kevatOppaat2027b,
   ...kevatOppaat2027,
   ...lahjaHakuOppaat2026A,
   ...lahjaHakuOppaat2026B,
@@ -1809,16 +1812,96 @@ Kaikki mallit löydät sivulta [hauskat hupparit](/kategoria/hupparit).
 
   {
     slug: "hauska-lahja-opettajalle",
-    title: "Hauska lahja opettajalle - Parhaat opettajanlahjavinkit",
-    metaTitle: "Hauska lahja opettajalle | Huumorikauppa.fi",
-    metaDescription: "Opettajanlahja joka muistetaan! Hauskat ideat opettajalle. Toimitus koko Suomeen. 📚",
-    excerpt: "Parhaat hauskat lahjat opettajalle.",
+    title: "Hauska lahja opettajalle: ideat kevätjuhlaan ja lukuvuoden loppuun",
+    metaTitle: "Lahja opettajalle: hauskat ideat kevätjuhlaan | Huumorikauppa",
+    metaDescription: "Lahja opettajalle kevätjuhlaan ja lukuvuoden loppuun: hauskat opettajapaidat ja -hupparit, vinkit luokan yhteislahjaan ja korttiin.",
+    excerpt: "Opettajalle annetaan lahja usein kevätjuhlassa, kun lukuvuosi päättyy. Hauska opettajapaita kiittää koko vuodesta ja naurattaa vielä elokuussa, kun koulu alkaa taas.",
     publishedAt: "2025-05-01",
-    updatedAt: "2026-03-28",
+    updatedAt: "2026-12-22",
     category: "lahjaideat",
-    tags: ["lahja opettajalle", "opettajanlahja", "hauska lahja opettajalle", "opettajahuumori"],
-    content: `## Hauska lahja opettajalle - parhaat opettajanlahjavinkit\n\nOpettaja on yksi elämän tärkeimmistä ihmisistä. Hauska lahja on paras tapa osoittaa kiitosta.\n\n## Miksi hauska lahja toimii opettajalle? 📚\n\n- **Erottuu massasta** - ei taas yksi kukkakimppu\n- **Naurattaa arjessa**: hauska paita piristää koulupäivää\n- **Osoittaa tuntemista** - opettajahuumori osuu\n\n## T-paidat opettajalle 👕\n\nOpettajahuumoripaita on hauska lahja koulun viimeiselle päivälle.\n\n## Opettajanlahja alle 30€ 💰\n- **Hauska t-paita**\n\n## Tilaa Huumorikaupasta\n\n- Ilmainen toimitus kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta\n- ${TOIMITUSAIKA_TEKSTI} arkipäivän toimitus`,
-    relatedCategories: ["t-paidat"],
+    tags: ["lahja opettajalle", "opettajanlahja", "hauska lahja opettajalle", "lahja opettajalle kevätjuhlaan", "opettajahuumori"],
+    content: `## Milloin opettajalle annetaan lahja
+
+Tavallisin hetki on kevätjuhla, kun lukuvuosi päättyy ja oppilaat lähtevät kesälomalle. Silloin kiitetään koko vuodesta: kärsivällisyydestä, selityksistä, jotka toistettiin kolmannen kerran, ja retkistä, joille joku unohti eväänsä. Lahja annetaan myös silloin, kun luokka vaihtaa opettajaa, kun opettaja jää eläkkeelle tai kun ylioppilaat kiittävät lukion opettajiaan.
+
+Lahjan ei tarvitse olla kallis eikä suuri. Keväällä opettajalle annetaan usein kukkia ja suklaata. Hauska opettajapaita erottuu niistä, koska se näyttää, että oppilaat ovat kuunnelleet: se nauraa asioille, jotka jokainen opettaja tunnistaa omasta arjestaan.
+
+## Hauskat opettajapaidat
+
+Opettajapaitojen vitsit tulevat luokkahuoneesta, opettajainhuoneesta ja kopiokoneen vierestä. Valitse teksti sen mukaan, mistä opettaja tunnetaan.
+
+- **Kevätjuhlaan:** [Lukuvuosi ohi. Ääni palaa elokuussa](/tuote/lukuvuosi-ohi-aani-palaa-elokuussa-t-paita-opettajalle) on lahja opettajalle, joka on puhunut koko vuoden. Paita sopii annettavaksi juuri kevätjuhlan jälkeen.
+- **Kahvin ystävälle:** [Opettaja. Kahvi kylmeni välitunnilla](/tuote/opettaja-kahvi-kylmeni-valitunnilla-t-paita-opettajalle) kertoo sen, minkä jokainen opettaja tietää: välitunti ei ole tauko.
+- **Tarkkasilmäiselle:** [Opettaja. Kyllä, näin sen](/tuote/opettaja-kylla-nain-sen-t-paita-opettajalle) sopii opettajalle, joka huomasi jokaisen kännykän pulpetin alla.
+- **Kokeiden laatijalle:** [Tämä tulee kokeeseen. Kaikki tulee](/tuote/tama-tulee-kokeeseen-kaikki-tulee-t-paita-opettajalle) on muisto jokaisesta tunnista, jolla joku kysyi, tuleeko tämä kokeeseen.
+- **Vihkojen korjaajalle:** [Luen käsialaa, jota kirjoittaja ei itsekään lue](/tuote/luen-kasialaa-jota-kirjoittaja-ei-itsekaan-lue-t-paita-opettajalle) kiittää opettajaa, joka sai selvää myös kiireessä kirjoitetuista vastauksista.
+- **Monistajalle:** [Kopiokone ja minä olemme tauolla](/tuote/kopiokone-ja-mina-olemme-tauolla-t-paita-opettajalle) on lahja opettajalle, joka on viettänyt kopiokoneen vieressä enemmän aikaa kuin kahvihuoneessa.
+
+Samat tekstit ovat myös huppareina, esimerkiksi [Lukuvuosi ohi. Ääni palaa elokuussa huppari](/tuote/lukuvuosi-ohi-aani-palaa-elokuussa-huppari-opettajalle). Kaikki opettajapaidat ovat sivulla [hauskat paidat opettajalle](/paidat/opettaja), ja muita ammattiaiheita löydät sivulta [ammattipaidat](/ammattipaidat).
+
+## T-paita vai huppari
+
+T-paita on kevään luonteva valinta. Se on kevyt antaa, ja opettaja voi pukea sen päälleen jo kesäloman ensimmäisenä päivänä. Huppari on lämmin vaate syksyn välitunnille, retkille ja ulkovalvontaan, joten se on hyvä valinta opettajalle, joka viettää paljon aikaa pihalla. Jos luokka antaa lahjan yhdessä, huppari on usein sopivan kokoinen yhteislahja.
+
+Koon voi kysyä huomaamattomasti työkaverilta tai valita yleisen koon. Paidat ja hupparit ovat saatavilla koosta S alkaen, ja tuotesivun kokotaulukossa on mitat senttimetreinä.
+
+## Luokan yhteislahja
+
+Kun koko luokka antaa lahjan, yksi vanhempi tai oppilas tilaa ja muut osallistuvat. Toimiva tapa on tämä:
+
+1. **Sopikaa vastuuhenkilö.** Yksi tekee tilauksen ja kerää osuudet.
+2. **Valitkaa teksti yhdessä.** Kun oppilaat saavat äänestää vitsistä, lahjasta tulee luokan oma.
+3. **Liittäkää kortti.** Oppilaiden nimet ja yksi yhteinen muisto vuodesta tekevät lahjasta henkilökohtaisen.
+4. **Tilatkaa ajoissa.** Paidat painetaan tilauksesta, joten jättäkää aikaa ennen kevätjuhlaa.
+
+Jos luokka haluaa paitaan oman tekstin, esimerkiksi luokan nimen tai opettajan oman sanonnan, sen voi tehdä tuotteella [oma teksti t-paitaan](/tuote/oma-tekstikuva-t-paita). Personoidut tuotteet tehdään juuri teidän tekstillänne, joten niitä ei voi palauttaa.
+
+## Lahja opettajalle eri kouluasteilla
+
+**Alakoulussa** lahjan valitsevat usein vanhemmat, ja oppilaat tekevät kortin. Luokanopettaja on viettänyt lasten kanssa joka päivän, joten kevyt vitsi kahvista tai kokeista osuu. Pienet oppilaat voivat piirtää korttiin kuvan, ja paita kulkee mukana lahjapussissa.
+
+**Yläkoulussa** oppilaat valitsevat itse, ja vitsi saa olla rohkeampi. Tämä tulee kokeeseen. Kaikki tulee on yläkoululaisen näköinen kiitos aineenopettajalle, jonka kokeisiin luettiin koko kevät.
+
+**Lukiossa** lahja annetaan usein ryhmänohjaajalle tai aineenopettajalle, jonka kursseilla vietettiin kolme vuotta. Abit muistavat opettajan sanonnat, ja oma teksti paitaan tekee lahjasta henkilökohtaisen.
+
+**Ammattikoulussa** kiitos menee usein opettajalle, joka ohjasi työssäoppimisessa ja näytöissä. Ammattiaiheiset paidat sopivat myös opettajalle, joka on itse tehnyt alan töitä ennen opettajaksi ryhtymistä.
+
+## Lahja avustajalle ja erityisopettajalle
+
+Koulunkäynnin ohjaaja ja erityisopettaja ovat monelle oppilaalle vuoden tärkeimpiä aikuisia. Kun luokka muistaa opettajaa, samaan tilaukseen kannattaa lisätä lahja myös heille. Kaksi tuotetta samassa tilauksessa saa ilmaisen toimituksen, joten yhteislahja kahdelle aikuiselle on helppo järjestää kerralla. Kahvi kylmeni välitunnilla sopii jokaiselle, joka viettää välitunnit pihalla oppilaiden kanssa.
+
+## Mitä korttiin kirjoitetaan
+
+Kortti on opettajalle usein lahjaa tärkeämpi. Lyhyt ja kiitollinen viesti toimii parhaiten:
+
+- "Kiitos kärsivällisyydestä ja kaikista kerroista, kun selitit saman asian uudelleen."
+- "Ääni lepää kesän, me muistamme vuoden."
+- "Kiitos, että jaksoit meitä. Elokuussa jatketaan."
+
+Jos lahja on paita, viittaa korttiin sen tekstiin. Kun kortti ja paita kertovat saman vitsin, lahja tuntuu harkitulta.
+
+## Lahja opettajalle eläkkeelle tai läksiäisiin
+
+Kun opettaja jää eläkkeelle, lahjan antaa usein koko työyhteisö. Silloin tekstin kannattaa juhlia vapaata aikaa. Eläkeaiheiset tuotteet ovat sivulla [eläkelahjat](/elakelahjat), ja vinkit työporukan yhteislahjaan ovat artikkelissa [eläkelahja työkaverille](/blogi/elakelahja-tyokaverille). Opettajan työkaverit löytävät lisää ideoita sivulta [lahjat työkaverille](/lahjat/tyokaverille).
+
+## Ylioppilaan kiitos lukion opettajalle
+
+Lukiossa kiitos annetaan usein ylioppilasjuhlassa tai viimeisellä yhteisellä tunnilla. Abiturientit voivat antaa lahjan koko ryhmän nimissä, ja opettajapaita on tähän kevyt ja henkilökohtainen valinta. Jos abit tilaavat samalla omat penkkaripaidat, katso ryhmätilauksen ohjeet sivulta [abipaidat](/abipaidat).
+
+## Milloin tilata
+
+Tuotteet painetaan tilauksesta EU:ssa, ja toimitusaika on ${TOIMITUSAIKA_TEKSTI} arkipäivää. Tilaa siis vähintään kolme viikkoa ennen kevätjuhlaa. Toimitus on ilmainen kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta, joten jos luokalla on kaksi opettajaa tai avustaja, molempien lahjat kannattaa tilata samalla kertaa.
+
+## Yhteenveto
+
+Hyvä lahja opettajalle kiittää vuodesta ja naurattaa. Valitse paita, jonka vitsi osuu opettajan arkeen, liitä mukaan kortti oppilaiden nimillä ja tilaa ajoissa ennen kevätjuhlaa.`,
+    faq: [
+      { q: "Mikä on hyvä lahja opettajalle kevätjuhlaan?", a: "Hauska opettajapaita tai huppari, jonka teksti liittyy opettajan arkeen, esimerkiksi Lukuvuosi ohi. Ääni palaa elokuussa. Liitä mukaan kortti oppilaiden nimillä." },
+      { q: "Milloin opettajan lahja kannattaa tilata?", a: `Toimitusaika on ${TOIMITUSAIKA_TEKSTI} arkipäivää, koska tuotteet painetaan tilauksesta. Tilaa vähintään kolme viikkoa ennen kevätjuhlaa.` },
+      { q: "Voiko paitaan painaa luokan oman tekstin?", a: "Voi. Oma teksti t-paitaan -tuotteella paitaan painetaan teidän tekstinne. Personoituja tuotteita ei voi palauttaa." },
+      { q: "Paljonko toimitus maksaa?", a: `Toimitus maksaa ${TOIMITUSMAKSU_TEKSTI} €, ja se on ilmainen kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta.` },
+    ],
+    relatedCategories: ["t-paidat", "hupparit"],
   },
   {
     slug: "hauska-lahja-urheilijalle",
@@ -1998,85 +2081,76 @@ Lisää ideoita on sivulla [lahja kaverille](/lahja-kaverille).
   },
   {
     slug: "hauskat-valmistujaislahjat-2026",
-    title: "Hauskat valmistujaislahjat 2026 - Parhaat ideat ylioppilaille ja AMK-valmistuneille",
-    metaTitle: "Hauskat valmistujaislahjat 2026 | Huumorikauppa.fi",
-    metaDescription: `Hauskat valmistujaislahjat 2026! Ideat ylioppilaille, AMK-valmistuneille ja maistereille. Toimitus ${TOIMITUSAIKA_TEKSTI} arkipäivää 🎓`,
-    excerpt: "Valmistuminen on iso juttu - ja se ansaitsee lahjan joka naurattaa. Tässä parhaat hauskat valmistujaislahjat 2026.",
+    title: "Hauskat valmistujaislahjat: ideat ylioppilaalle, ammattikoulusta ja AMK:sta valmistuvalle",
+    metaTitle: "Valmistujaislahja: hauskat ideat 2027 | Huumorikauppa",
+    metaDescription: "Hauskat valmistujaislahjat ylioppilaalle, ammattikoulusta, AMK:sta ja yliopistosta valmistuvalle: alan paidat, oma teksti ja vinkit tilaamiseen.",
+    excerpt: "Valmistujaislahja kiittää työstä, joka on nyt takana, ja toivottaa onnea tulevaan. Hauska paita, jonka vitsi osuu valmistuvan alaan, on lahja, jota käytetään vielä juhlien jälkeen.",
     publishedAt: "2026-05-10",
-    updatedAt: "2026-05-17",
+    updatedAt: "2026-12-22",
     category: "lahjaideat",
-    tags: ["valmistujaislahjat", "ylioppilaslahja", "hauska valmistujaislahjat", "ylioppilas lahja", "amk valmistuja lahja"],
-    content: `## Hauskat valmistujaislahjat 2026 - Miksi valita hauska lahja?
+    tags: ["valmistujaislahjat", "valmistujaislahja", "hauska valmistujaislahja", "valmistujaislahja naiselle", "valmistujaislahja miehelle", "ylioppilaslahja", "amk valmistujaislahja"],
+    content: `## Millainen on hyvä valmistujaislahja
 
-Valmistumisjuhlissa kukat kuihtuvat viikossa ja rahakuori unohtuu. Hauska lahja muistetaan.
+Hyvä valmistujaislahja juhlii sitä, mitä valmistuva on saanut aikaan, ja sopii siihen, mihin hän on menossa. Kukat ja kortti kuuluvat juhlaan, mutta lahja, joka liittyy valmistuvan alaan tai huumorintajuun, jää käyttöön. Hauska paita tai huppari on tällainen lahja: sitä käytetään kesätöissä, kotona ja kavereiden kanssa vielä pitkään juhlien jälkeen.
 
-Osuva huumorituote, kuten paita tai huppari, on lahja joka muistuttaa juhlasta vielä vuosia myöhemmin. Kun se sopii vastaanottajan huumorintajuun, siitä tulee mieluisa lahja.
+Valitse lahja sen mukaan, mistä hän valmistuu. Ylioppilaalle sopii eri vitsi kuin sairaanhoitajaksi valmistuvalle, ja ammattikoulusta valmistuva arvostaa paitaa, jonka teksti tulee hänen omalta alaltaan.
 
-## Parhaat hauskat valmistujaislahjat kategoriittain
+## Valmistujaislahja ylioppilaalle
 
-### Hauska t-paita valmistuvalle 👕
+Ylioppilas on juuri saanut lakkinsa ja suunnittelee kesää, välivuotta tai jatko-opintoja. Lahjan pitää olla rento ja nuoren näköinen. Hyvä vaihtoehto on suomalainen nettiklassikko, jonka jokainen kaveriporukka tunnistaa:
 
-T-paita on aina varma valinta. Valitse teema, joka sopii valmistuvan persoonaan:
+- [Se oli tonnin seteli](/tuote/tonnin-seteli-t-paita) sopii ylioppilaalle, joka tuntee suomalaisen nettihuumorin.
+- [ICE AATANA](/tuote/ice-aatanat-paita) on kaverille, jonka sanavarastossa kevyt kiroilu on luonnonvoima.
+- [Oma teksti t-paitaan](/tuote/oma-tekstikuva-t-paita) on lahja, johon voit painaa ylioppilaan oman sanonnan, lempinimen tai valmistumisvuoden.
 
-- **"Nyt on pakko töihin"** - toimii ylioppilaille, AMK-valmistuneille ja kaikille muille
-- **Ammattihuumoripaita** - jos tiedät mihin alalle hän valmistuu, ammattiaiheinen vitsi on terävä
-- **Sarkasmipaidat** - "Kyllä, olen valmistunut. Ei, en tiedä mitä teen elämälläni."
-- **"Opiskelija vuodesta X"** - muistuttaa opiskeluvuosista
+Lukion opettajaa kiittävä ylioppilas löytää ideoita artikkelista [hauska lahja opettajalle](/blogi/hauska-lahja-opettajalle).
 
-**Hintahaarukka:** ${HINTA.tpaitaHaarukka}
+## Valmistujaislahja ammattikoulusta valmistuvalle
 
-### Hauska huppari valmistuvalle 🧥
+Ammattikoulusta valmistuva on tehnyt jo työssäoppimisjaksot ja tietää, miltä alan arki tuntuu. Siksi alan sisäpiirin vitsi osuu.
 
-Huppari on hieman kalliimpi lahja mutta myös käytetyin. Se on lahja jota käytetään oikeasti - koulun jälkeen kotona, lenkkeilyssä, töissä rentona päivänä.
+- **Sähköasentajalle:** [Vika löytyi. Se oli sulake. Taas](/tuote/vika-loytyi-se-oli-sulake-taas-t-paita-sahkomiehelle) tai muut [sähkömiehen paidat](/paidat/sahkomies).
+- **Putkiasentajalle:** [Putkimies. Menen sinne, minne muut eivät](/tuote/putkimies-menen-sinne-minne-muut-eivat-t-paita-putkimiehelle) ja muut [putkimiehen paidat](/paidat/putkimies).
+- **Kokille:** [Kokki. Maistan vain varmuuden vuoksi](/tuote/kokki-maistan-vain-varmuuden-vuoksi-t-paita-kokille) ja muut [kokin paidat](/paidat/kokki).
+- **Lähihoitajalle:** [Mummot tietää minun nimeni. Pomo ei](/tuote/mummot-tietaa-minun-nimeni-pomo-ei-t-paita-lahihoitajalle) ja muut [lähihoitajan paidat](/paidat/lahihoitaja).
 
-- Ammattiaiheinen vitsi hupparissa
-- "Olen nyt aikuinen (mielestäni)" -tyyppiset tekstit
-- Sarkasmihupparit
+## Valmistujaislahja AMK:sta valmistuvalle
 
-**Hintahaarukka:** 49,90-59,90 €
+AMK:sta valmistuva on usein jo töissä alallaan tai aloittaa heti valmistumisen jälkeen. Ammattiaiheinen paita on lahja ensimmäiseen työpaikkaan ja työporukan kahvihuoneeseen.
 
-## Valmistujaislahjat eri budjeteille
+- **Sairaanhoitajalle:** [Sairaanhoitaja. Kahvi on ensiapua](/tuote/sairaanhoitaja-kahvi-on-ensiapua-t-paita-sairaanhoitajalle) tai [Yövuoron kahvi on jo kolmas](/tuote/yovuoron-kahvi-on-jo-kolmas-t-paita-sairaanhoitajalle). Lisää ideoita on sivulla [sairaanhoitajan paidat](/paidat/sairaanhoitaja).
+- **Insinöörille:** [Insinööri. Piirsin jo kaavion tästä](/tuote/insinoori-piirsin-jo-kaavion-tasta-t-paita-insinoorille) tai [Ei se ole rikki. Se on toleranssin sisällä](/tuote/ei-se-ole-rikki-se-on-toleranssin-sisalla-t-paita-insinoorille). Kaikki mallit ovat sivulla [insinöörin paidat](/paidat/insinoori).
+- **Ensihoitajalle:** [Siirtykää. Tämä kahvi on kiireellinen](/tuote/siirtykaa-tama-kahvi-on-kiireellinen-t-paita-ensihoitajalle) ja muut [ensihoitajan paidat](/paidat/ensihoitaja).
 
-| Budjetti | Suositeltu lahja |
-|---|---|
-| Alle 20 € | Hauska kortti lahjan mukaan |
-| Alle 30 € | Hauska t-paita |
-| Alle ${ILMAINEN_RAJA_TEKSTI} € | Hauska huppari |
-| ${ILMAINEN_RAJA_TEKSTI} € tai yli | Useampi tuote samaan tilaukseen (ilmainen toimitus) |
+## Valmistujaislahja yliopistosta valmistuvalle
 
-## Valmistujaislahjat eri valmistujille
+Maisteri, lääkäri tai juristi on opiskellut vuosia, ja moni on jo ehtinyt töihin alalleen. Lahjaksi sopii paita, joka kertoo uudesta ammatista huumorilla. Ammattipaitoja on sivulla [ammattipaidat](/ammattipaidat), esimerkiksi [lääkärin paidat](/paidat/laakari), [juristin paidat](/paidat/juristi) ja [arkkitehdin paidat](/paidat/arkkitehti). Jos ammattia ei ole listalla, oma teksti paitaan toimii aina.
 
-### Ylioppilaalle 🎓
+## Valmistujaislahja naiselle ja miehelle
 
-Ylioppilaat ovat usein 18-19-vuotiaita, ja lahjan pitää tuntua aikuiselta mutta hauskalta.
+Valmistujaislahja naiselle ja miehelle valitaan samalla periaatteella: ala, huumorintaju ja vaate, jota hän oikeasti käyttää. Paidat ovat unisex-mallia, ja koot alkavat S:stä. Jos et tiedä kokoa, kysy sitä huomaamattomasti perheeltä tai valitse huppari, joka saa istua väljemmin. Tuotesivun kokotaulukossa on mitat senttimetreinä.
 
-- Meemipaita tai internet-huumoriaiheinen tuote
-- Sarkasmihuppari "Oon nyt aikuinen"
+## T-paita vai huppari
 
-### AMK-valmistuneelle 🏛️
+T-paita on kevään ja kesän lahja. Se sopii juhliin, kesätöihin ja festareille. Huppari on lämmin vaate syksyyn, kun opinnot tai työt jatkuvat, ja sitä käytetään usein kotona ja mökillä. Jos valmistuvalla on jo paljon paitoja, huppari on lahja, joka erottuu.
 
-AMK-valmistunut on tyypillisesti 21-24-vuotias ja menossa suoraan töihin.
+## Lahja koko porukalta
 
-- Ammattiaiheinen hauska paita (hoitaja, tradenomi, insinööri)
-- "Nyt on pakko töihin" -huppari
+Kun valmistuu koko luokka tai vuosikurssi, yhteiset paidat ovat muisto valmistumisesta. Abiturientit tilaavat penkkaripaidat ryhmänä, ja ryhmätilauksen ohjeet ovat sivulla [abipaidat](/abipaidat). Samalla tavalla voi tehdä paidat ammattikoulun tai AMK:n valmistuvalle ryhmälle sivulla [ryhmätilaukset](/ryhmatilaukset).
 
-### Maisterin hattu saaneelle 🎩
+## Milloin tilata
 
-Maisteri on käyttänyt vähintään 5 vuotta opiskeluun. He arvostavat lahjaa jossa on syvyyttä.
+Tuotteet painetaan tilauksesta EU:ssa, ja toimitusaika on ${TOIMITUSAIKA_TEKSTI} arkipäivää. Tilaa vähintään kolme viikkoa ennen valmistujaisjuhlaa. Toimitus on ilmainen kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta, joten jos juhlia on keväällä useampi, kaikki lahjat kannattaa tilata samalla kertaa.
 
-- "Käytti 5 vuotta oppimaan asioita joita ei tarvita" -teemalliset tuotteet
-- Ammattialan huumori
+## Yhteenveto
 
-## Milloin tilata?
-
-Tilaa vähintään kolme viikkoa ennen juhlaa. Toimitusaika on ${TOIMITUSAIKA_TEKSTI} arkipäivää tilauksesta.
-
-## Tilaa Huumorikaupasta
-
-- Ilmainen toimitus kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta
-- 14 päivän palautusoikeus
-- Nopea toimitus ${TOIMITUSAIKA_TEKSTI} arkipäivässä
-- 100% suomalainen yritys`,
+Hauska valmistujaislahja on paita tai huppari, jonka vitsi osuu valmistuvan alaan tai huumorintajuun. Valitse ala, lisää kortti ja tilaa ajoissa ennen juhlaa.`,
+    faq: [
+      { q: "Mikä on hyvä valmistujaislahja?", a: "Hauska paita tai huppari, jonka vitsi liittyy valmistuvan alaan, esimerkiksi sairaanhoitajan, insinöörin tai sähköasentajan paita. Ylioppilaalle sopii nettiklassikko tai oma teksti." },
+      { q: "Milloin valmistujaislahja kannattaa tilata?", a: `Tuotteet painetaan tilauksesta, ja toimitusaika on ${TOIMITUSAIKA_TEKSTI} arkipäivää. Tilaa vähintään kolme viikkoa ennen juhlaa.` },
+      { q: "Voiko paitaan painaa oman tekstin?", a: "Voi. Oma teksti t-paitaan -tuotteella paitaan painetaan valitsemasi teksti. Personoituja tuotteita ei voi palauttaa." },
+      { q: "Paljonko toimitus maksaa?", a: `Toimitus maksaa ${TOIMITUSMAKSU_TEKSTI} €, ja se on ilmainen kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta.` },
+    ],
     relatedCategories: ["t-paidat", "hupparit"],
   },
   {
@@ -2564,4 +2638,7 @@ Kaupunkipaita voittaa henkilökohtaisuudessa lähes aina. Sen käyttöarvo on ko
     relatedCategories: ["t-paidat", "hupparit"],
   },
 ];
+
+/** Sisäiset "Lue myös" -linkit vanhoista top-blogeista uusiin (src/data/blogLueMyos.ts). */
+export const blogPosts: BlogPost[] = kaikkiArtikkelit.map((p) => (LUE_MYOS[p.slug] ? { ...p, content: p.content + lueMyosOsio(p.slug) } : p));
 

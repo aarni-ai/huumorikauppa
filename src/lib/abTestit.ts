@@ -75,7 +75,14 @@ function evasteVersioArvonta(testi: AbTesti, nimi: string): "a" | "b" {
   return v;
 }
 
+/**
+ * Päättyneet testit: kaikki saavat voittaneen version (pakotus ?ab= toimii edelleen testeille).
+ * koko (2026-12-22): oman suppilon mukaan 2026-11-24..2026-12-20 a 7 koriinlisäystä / 106 tuotesivun näyttöä, b 1 / 154.
+ */
+const PAATTYNEET: Partial<Record<AbTesti, "a" | "b">> = { koko: "a" };
+
 export function abVersio(testi: AbTesti): "a" | "b" {
+  if (!versiot[testi] && PAATTYNEET[testi]) versiot[testi] = pakotettu(testi) ?? PAATTYNEET[testi];
   if (!versiot[testi]) {
     const nimi = EVASTEET[testi];
     versiot[testi] = nimi ? evasteVersioArvonta(testi, nimi) : pakotettu(testi) ?? (Math.random() < 0.5 ? "a" : "b");

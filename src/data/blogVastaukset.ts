@@ -4,7 +4,12 @@
  * aina myynnissä olevia tuotteita oikeilla hinnoilla. Faktat vain reposta, ei epävarmuussanoja eikä ajatusviivoja.
  * Blogit, joilla on Search Consolessa yli 10 klikkausta 28 päivässä (23.11.2026).
  */
+import { KEVAT2027B_VASTAUKSET } from "./blogKevat2027b";
+import { KEVAT_VASTAUKSET } from "./blogVastauksetKevat";
+
 export const BLOG_VASTAUKSET: Record<string, string> = {
+  ...KEVAT2027B_VASTAUKSET,
+  ...KEVAT_VASTAUKSET,
   "lahja-miehelle-30v-40v-50v-60v":
     "Paras lahja 30-, 40-, 50- tai 60-vuotiaalle miehelle on hauska tekstipaita tai huppari, jonka vitsi osuu hänen ikäänsä, työhönsä tai harrastukseensa. Alla on kolme suosituinta valintaa, ja ikävuosittaiset ideat löytyvät artikkelista.",
   "lahja-naiselle-30v-40v-50v-60v":

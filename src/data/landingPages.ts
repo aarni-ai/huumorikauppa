@@ -1306,9 +1306,10 @@ const PERUSSIVUT: LandingPageDef[] = [
     path: "/lahjat/30-vuotiaalle-miehelle",
     name: "Lahja 30-vuotiaalle miehelle",
     group: "lahjat",
-    title: "30v lahja miehelle: paidat ja hupparit | Huumorikauppa",
+    // 2026-12-22: SC 28 pv (vienti 2026-11-23) 381 näyttöä, CTR 2,6 %, sijoitus 9. Mukana myös "lahja 30-vuotiaalle miehelle".
+    title: "30v lahja miehelle: hauskat 30-vuotislahjat | Huumorikauppa",
     description:
-      `30v lahja miehelle: 30v-paidat ja -hupparit kuten 30 nuori, villi ja jo väsynyt. Ilmainen toimitus kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta.`,
+      `Lahja 30-vuotiaalle miehelle: 30v-paidat ja -hupparit kuten 30 nuori, villi ja jo väsynyt. Ilmainen toimitus kahdesta tuotteesta tai ${ILMAINEN_RAJA_TEKSTI} eurosta.`,
     h1: "Hauska 30v lahja miehelle",
     intro: [
       "Hauska lahja 30-vuotiaalle miehelle on 30v-paita tai -huppari, jonka teksti nauraa kolmenkympin rajapyykille: 30 nuori, villi ja jo väsynyt, 30v selkä alkaa jo rusahdella tai 30 ja liian vanha tyhmyyksiin, teen ne silti.",

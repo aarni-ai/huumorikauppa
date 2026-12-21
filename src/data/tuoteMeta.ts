@@ -20,6 +20,11 @@ export const TUOTE_META: Record<string, { seoTitle: string; metaDescription: str
     seoTitle: "Kalju t-paita: hauska lahja kaljulle | Huumorikauppa",
     metaDescription: "Kalju t-paita koot S-5XL, 7 väriä. Sama teksti hupparina. Painetaan tilauksesta EU:ssa. Ilmainen toimitus kahdesta tuotteesta.",
   },
+  // 2026-12-22: SC 28 pv (vienti 2026-11-23) 95 näyttöä, CTR 1,1 %, sijoitus 4,5; title oli "Hauska t-paita: Oispa kaljaa" ilman brändiä.
+  "oispa-kaljaa-t-paita": {
+    seoTitle: "Oispa kaljaa t-paita ja huppari | Huumorikauppa",
+    metaDescription: "Oispa kaljaa t-paita koot S-5XL, 9 väriä. Sama teksti hupparina. Lahja kaverille, saunailtaan ja polttareihin. Painetaan tilauksesta EU:ssa.",
+  },
   "museokamaa-t-paita": {
     seoTitle: "Museokamaa t-paita: hauska ikälahja | Huumorikauppa",
     metaDescription: "Museokamaa t-paita koot S-5XL, 9 väriä. Hauska lahja synttäreille ja eläkkeelle. Painetaan tilauksesta EU:ssa. Ilmainen toimitus kahdesta tuotteesta.",

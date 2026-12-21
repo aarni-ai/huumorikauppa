@@ -24,7 +24,7 @@ import { toast } from "@/hooks/use-toast";
 import { proxiedImage } from "@/lib/imageProxy";
 import { trackBeginCheckout } from "@/lib/analytics";
 import { useProducts } from "@/hooks/use-products";
-import { toimitusTila, toimitusRajattuViesti, arvioiPakettialennus, korialennusTila, luukkuKorissaNyt, luukunPalautusSumma } from "@/lib/ostoskori";
+import { toimitusTila, toimitusRajattuViesti, kassanToimitusKehotus, arvioiPakettialennus, korialennusTila, luukkuKorissaNyt, luukunPalautusSumma } from "@/lib/ostoskori";
 import { PaymentIcons } from "@/components/PaymentIcons";
 import { PAYMENT_METHODS_TEXT } from "@/config/maksutavat";
 import { toimitusaikaKorille } from "@/config/toimitus";
@@ -32,6 +32,9 @@ import { naytettavaTeksti } from "../../api/_lib/logopaita.js";
 
 /** Kiinteät koodit poistettiin 29.10.2026 (KATTEET.md "Alennuskoodit"); koodit tarkistetaan palvelimella. */
 const VALID_CODES: Record<string, { percent: number; label: string }> = {};
+
+/** Hinta suomalaisittain kahdella desimaalilla pilkulla (24,90). */
+const eurKassa = (x: number) => x.toFixed(2).replace(".", ",");
 
 const CheckoutPage = () => {
   const { items, totalPrice, totalItems } = useCartContext();
@@ -464,7 +467,7 @@ const CheckoutPage = () => {
                 <img src={proxiedImage(item.product.images[0]) || "/placeholder.svg"} alt={`${item.product.name} – kassalla`} className="w-12 h-12 rounded bg-muted object-cover" loading="lazy" width={48} height={48} />
                 <div className="flex-1 min-w-0">
                   <p className="text-foreground line-clamp-1">{item.product.name}</p>
-                  <p className="text-muted-foreground">{item.quantity} × {(item.product.price + (toimitusKassalla.sisaltyvaTuote === item.product.id ? sisaltyy : 0)).toFixed(2)} €{toimitusKassalla.sisaltyvaTuote === item.product.id ? ", sis. toimituksen" : ""}</p>
+                  <p className="text-muted-foreground">{item.quantity} × {eurKassa((item.product.price + (toimitusKassalla.sisaltyvaTuote === item.product.id ? sisaltyy : 0)))} €{toimitusKassalla.sisaltyvaTuote === item.product.id ? ", sis. toimituksen" : ""}</p>
                   <ProductRating
                     product={{ id: item.product.id, name: item.product.name, category: item.product.category }}
                     size="sm"
@@ -531,7 +534,7 @@ const CheckoutPage = () => {
           </details>
           <div className="border-t border-border pt-3 space-y-1 text-sm">
             <div className="flex justify-between text-muted-foreground">
-              <span>Tuotteet</span><span>{(totalPrice + luukunPalautus + sisaltyy).toFixed(2)} €</span>
+              <span>Tuotteet</span><span>{eurKassa((totalPrice + luukunPalautus + sisaltyy))} €</span>
             </div>
             {luukku && (
               <p className="text-xs text-muted-foreground">
@@ -540,44 +543,50 @@ const CheckoutPage = () => {
             )}
             {appliedDiscount && (
               <div className="flex justify-between text-primary">
-                <span>Alennus ({appliedDiscount.percent}%)</span><span>-{discountAmount.toFixed(2)} €</span>
+                <span>Alennus ({appliedDiscount.percent}%)</span><span>-{eurKassa(discountAmount)} €</span>
               </div>
             )}
             {partnerDiscount > 0 && (
               <div className="flex justify-between text-primary">
-                <span>Koodi {kumppaniAle?.koodi}: -{kumppaniProsentti} %</span><span>-{partnerDiscount.toFixed(2)} €</span>
+                <span>Koodi {kumppaniAle?.koodi}: -{kumppaniProsentti} %</span><span>-{eurKassa(partnerDiscount)} €</span>
               </div>
             )}
             {bundleDiscount > 0 && (
               <div className="flex justify-between text-primary">
-                <span>Pakettialennus</span><span>-{bundleDiscount.toFixed(2)} €</span>
+                <span>Pakettialennus</span><span>-{eurKassa(bundleDiscount)} €</span>
               </div>
             )}
             {basketDiscount > 0 && (
               <div className="flex justify-between text-primary">
-                <span>{korialennusNimi(kori)}</span><span>-{basketDiscount.toFixed(2)} €</span>
+                <span>{korialennusNimi(kori)}</span><span>-{eurKassa(basketDiscount)} €</span>
               </div>
             )}
             <div className="flex justify-between text-muted-foreground">
               <span>Toimitus</span>
-              <span>{onlyGiftCards ? "Sähköpostilla" : shippingFree ? "Ilmainen" : `${shippingCost.toFixed(2)} €`}</span>
+              <span>{onlyGiftCards ? "Sähköpostilla" : shippingFree ? "Ilmainen" : `${eurKassa(shippingCost)} €`}</span>
             </div>
+            {!onlyGiftCards && kassanToimitusKehotus(toimitusKassalla) && (
+              <p className="text-xs text-foreground" data-toimitus-kehotus="">
+                {kassanToimitusKehotus(toimitusKassalla)}.{" "}
+                <Link to="/ostoskori" className="underline text-primary">Katso sopivat lisätuotteet</Link>
+              </p>
+            )}
             <div className="flex justify-between font-bold text-foreground text-base pt-2 border-t border-border">
-              <span>Yhteensä</span><span className="text-primary">{grandTotal.toFixed(2)} €</span>
+              <span>Yhteensä</span><span className="text-primary">{eurKassa(grandTotal)} €</span>
             </div>
             {ensitilaus.kaytossa && (
               <div className="rounded-md bg-primary/10 p-2 text-xs text-foreground" data-ensitilaus="">
-                <p className="flex justify-between font-semibold text-primary"><span>{ENSITILAUS_MERKKI}</span><span>-{ensitilaus.alennus.toFixed(2)} €</span></p>
+                <p className="flex justify-between font-semibold text-primary"><span>{ENSITILAUS_MERKKI}</span><span>-{eurKassa(ensitilaus.alennus)} €</span></p>
                 <p>Vähennetään maksusivulla, jos sähköpostiosoitteella ei ole aiempia tilauksia.</p>
               </div>
             )}
             {appliedGiftCard && (
               <>
                 <div className="flex justify-between text-primary">
-                  <span>Lahjakortti {appliedGiftCard.code}</span><span>-{giftCardUse.toFixed(2)} €</span>
+                  <span>Lahjakortti {appliedGiftCard.code}</span><span>-{eurKassa(giftCardUse)} €</span>
                 </div>
                 <div className="flex justify-between font-bold text-foreground">
-                  <span>Maksettavaa</span><span>{amountDue.toFixed(2)} €</span>
+                  <span>Maksettavaa</span><span>{eurKassa(amountDue)} €</span>
                 </div>
               </>
             )}

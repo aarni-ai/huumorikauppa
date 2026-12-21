@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { SEOHead } from "@/components/SEOHead";
+import { AbiTilausohje } from "@/components/AbiTilausohje";
 import { RyhmaSuunnittelija } from "@/components/RyhmaSuunnittelija";
 import { usePrerenderReady } from "@/hooks/use-prerender-ready";
 import { buildFaqJsonLd } from "@/seo/structuredData";
@@ -49,6 +50,7 @@ function KaupunkiSivu({ sivu }: { sivu: AbiKaupunkiSivu }) {
         <Link to={ABI_TYOKALU.href} className="text-primary hover:underline">{ABI_TYOKALU.label}</Link>.
       </p>
 
+      <AbiTilausohje />
       <section aria-label="Suunnittele abipaita" className="mb-12">
         <RyhmaSuunnittelija key={sivu.path} sivu={sivu.ryhma} />
       </section>

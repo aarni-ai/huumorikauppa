@@ -141,6 +141,13 @@ export function ilmaisenToimituksenViesti(tila: ToimitusTila): string {
   return `Vielä ${tila.puuttuu.toFixed(2).replace(".", ",")} € ilmaiseen toimitukseen`;
 }
 
+/** Kassan kehotus: "Lisää 1 tuote, niin toimitus on ilmainen" (tyhjä, kun toimitus on jo ilmainen tai rajattu). */
+export function kassanToimitusKehotus(tila: ToimitusTila): string {
+  if (tila.ilmainen || tila.vainLahjakortteja || tila.summa === 0 || tila.rajattu) return "";
+  if (tila.puuttuuKpl > 0) return `Lisää ${tila.puuttuuKpl} ${tila.puuttuuKpl === 1 ? "tuote" : "tuotetta"}, niin toimitus on ilmainen`;
+  return `Lisää tuotteita ${tila.puuttuu.toFixed(2).replace(".", ",")} € edestä, niin toimitus on ilmainen`;
+}
+
 export interface Suositus {
   product: Product;
   suoraan: { size?: string; color?: string } | null;
