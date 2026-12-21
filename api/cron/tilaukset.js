@@ -59,7 +59,7 @@ import { hinnoitteleRivi } from "../_lib/kokohinnat.js";
 import { ajaSaatavuus, pgVarasto, teeKuristin, muutosRivit } from "../_lib/saatavuus.js";
 import { toimitaLahjakortit, veloitaLahjakortti } from "../_lib/lahjakortti-db.js";
 import { kaikkiTuotteet } from "../_lib/tuotteet.js";
-import { helsinki, printifyTila, jumissaYli, ajaYhteenveto, pgValvonta, KV_YHTEENVETO, JUMISSA_TUNTIA, pysaytetynSeuranta } from "../_lib/valvonta.js";
+import { helsinki, printifyTila, jumissaYli, ajaYhteenveto, pgValvonta, KV_YHTEENVETO, JUMISSA_TUNTIA, pysaytetynSeuranta, myohastynytSeuranta, palautuiLahettajalle } from "../_lib/valvonta.js";
 import { ajaMarkkinointi } from "../_lib/markkinointi.js";
 import { pgMarkkinointi } from "../_lib/markkinointi-db.js";
 import { katevalvonta, yhteenveto as kateYhteenveto, katetarkistusAihe, htmlEsi } from "../_lib/katevalvonta.js";
@@ -1319,6 +1319,15 @@ export default async function handler(req, res) {
           tracking_url = ${l.url}, shipped_at = now(), updated_at = now() where id = ${t.id}`;
         if (l.toimitettu) await db`update orders set delivered_at = ${new Date(l.toimitettu)} where id = ${t.id}`.catch(() => {});
         await kirjaaTapahtuma(t.id, "lahetetty", l);
+        if (palautuiLahettajalle(r.data)) {
+          await kirjaaTapahtuma(t.id, "palautui_lahettajalle", l);
+          await halytys(`Tilauksen #${tilausnumero(t.id)} paketti palautui lähettäjälle`, [`Printify ${t.printify_order_id}`, `Asiakas ${t.customer_email}`,
+            `Kuljetus ${l.carrier || "?"} ${l.numero || ""}`, "Seurantaviestiä ei lähetetty. Sovi asiakkaan kanssa uusi toimitus tai hyvitys."]);
+          continue;
+        }
+        // Paketti on jo perillä (21.12.2026: ajastukset eivät olleet käytössä ja tila päivittyi vasta toimituksen
+        // jälkeen): myöhäistä seurantaviestiä ei lähetetä. Arviopyyntö lähtee toimituspäivästä normaalisti.
+        if (myohastynytSeuranta(l.toimitettu)) { await kirjaaTapahtuma(t.id, "seurantaviesti_ohitettu", { toimitettu: l.toimitettu }); continue; }
         const p = await laheta({ to: t.customer_email, ...lahetysViesti({ ...t, carrier: l.carrier, tracking_number: l.numero, tracking_url: l.url }) });
         if (p.ok) await db`update orders set shipping_email_sent_at = now() where id = ${t.id}`;
       } else if (printifyTila(r.data?.status) === "uudelleen" && !kuiva) {
@@ -1365,7 +1374,8 @@ export default async function handler(req, res) {
   // 3a. Seurantaviesti, jonka lähetys epäonnistui (Resendin virhe): uusi yritys viikon ajan.
   if (onSahkoposti()) {
     const lahettamatta = await db`select * from orders where status = 'maksettu' and printify_status = 'lahetetty'
-      and shipping_email_sent_at is null and shipped_at > now() - interval '7 days' and shipped_at < now() - interval '30 minutes'
+      and shipping_email_sent_at is null and delivered_at is null and shipped_at > now() - interval '7 days'
+      and not exists (select 1 from order_events v where v.order_id = orders.id and v.kind in ('palautui_lahettajalle', 'seurantaviesti_ohitettu')) and shipped_at < now() - interval '30 minutes'
       order by shipped_at limit 10`;
     for (const t of lahettamatta) {
       loki.push(`seurantaviesti uudelleen #${tilausnumero(t.id)}`);

@@ -202,7 +202,8 @@ export async function lahetaPrintifyyn(tilausId, varasto = pgTilausVarasto()) {
     if (v.tulos === "pysayta") return pysayta(tilaus, printifyId, v, varasto);
   }
 
-  const t = await P.lahetaTuotantoon(printifyId);
+  // Jo tuotannossa tai toimitettu (21.12.2026: tila jäi kantaan vanhaksi): tuotantoon lähetystä ei toisteta.
+  const t = onTuotannossa(luotu.data.status) ? { ok: true } : await P.lahetaTuotantoon(printifyId);
   if (!t.ok) {
     // Jos Printify on jo ottanut tilauksen tuotantoon (esim. edellinen yritys onnistui, mutta vastaus katosi),
     // send_to_production palauttaa virheen: tarkistetaan tila ennen kuin merkitään virheeksi.

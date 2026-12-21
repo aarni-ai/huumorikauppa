@@ -1,4 +1,9 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+// Kiinnitetty kello (21.12.2026): joulun tilausajan tekstit tarkistetaan tilausajan sisällä, ei ajopäivän mukaan.
+vi.hoisted(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-20T10:00:00+02:00"));
+});
 import fs from "fs";
 import path from "path";
 import productSlugs from "@/test/fixtures/productSlugs.json";

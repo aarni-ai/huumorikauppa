@@ -1,4 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
+// Kiinnitetty kello (21.12.2026): joulun tilausajan tekstit tarkistetaan tilausajan sisällä, ei ajopäivän mukaan.
+vi.hoisted(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-20T10:00:00+02:00"));
+});
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import snapshot from "@/test/fixtures/products-snapshot.json";

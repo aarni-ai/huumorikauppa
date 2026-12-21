@@ -26,7 +26,14 @@ if [ "${SKIP_ESITESTI:-}" != "1" ]; then
 fi
 echo "Esitestaus 2/3: tuotantoversio ilman domainia"
 LOKI=$(mktemp)
+# Ajastukset (21.12.2026): Vercelin build lukee vercel.json-tiedoston ladatuista tiedostoista, eikä --local-config
+# vie crons-määrityksiä buildiin (yksikään tuotantoversio 22.11.-20.12. ei rekisteröinyt ajastuksia). Yhdistetty
+# määritys on vercel.json-tiedostona julkaisun ajan, ja alkuperäinen palautetaan aina (myös virheessä).
+cp vercel.json .vercel/vercel.json.git
+trap 'cp .vercel/vercel.json.git vercel.json' EXIT
+cp .vercel/vercel.uusi.json vercel.json
 npx vercel deploy --prod --skip-domain --yes --local-config .vercel/vercel.uusi.json "$@" | tee "$LOKI"
+cp .vercel/vercel.json.git vercel.json
 URL=$(grep -oE 'https://huumorikauppa-[a-z0-9]+-flyapeg-2135s-projects\.vercel\.app' "$LOKI" | tail -1)
 [ -n "$URL" ] || { echo "Julkaisun osoitetta ei löytynyt"; exit 1; }
 echo "Esitestaus 3/3: savutesti $URL"
@@ -59,5 +66,7 @@ if [ "$VIRHEET" -gt 0 ]; then
   exit 1
 fi
 npx vercel promote "$URL" --yes --local-config .vercel/vercel.uusi.json
+# Ajastukset tuotannossa: tyhjä lista = julkaisu ei rekisteröinyt niitä (ei kaada julkaisua, tulostaa varoituksen).
+node scripts/ajastukset-tila.mjs "$URL" || true
 # IndexNow (24.11.2026): uudet ja muuttuneet sivut Bingille ja muille IndexNow-hakukoneille. Ei kaada julkaisua.
 node scripts/indexnow.mjs || true

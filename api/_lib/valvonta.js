@@ -63,6 +63,18 @@ export const onTuotannossa = (status) => ["sending-to-production", "in-productio
  */
 export const pysaytetynSeuranta = (status, lahetetty = false) => (lahetetty || onTuotannossa(status) ? "tuotannossa" : null);
 
+// Paketti palautui lähettäjälle (Printifyn rivin tila, 21.12.2026): asiakkaalle ei lähetetä seurantaviestiä,
+// omistaja saa hälytyksen.
+export const palautuiLahettajalle = (printifyTilaus) =>
+  (printifyTilaus?.line_items || []).some((r) => r?.status === "shipment_return_to_sender");
+
+// Seurantaviesti on myöhässä, jos Printify näyttää paketin toimitetuksi yli vuorokausi sitten (21.12.2026).
+export function myohastynytSeuranta(toimitettu, nyt = new Date()) {
+  if (!toimitettu) return false;
+  const t = new Date(toimitettu).getTime();
+  return Number.isFinite(t) && nyt.getTime() - t > 24 * 3600 * 1000;
+}
+
 /** Maksetut tilaukset, jotka eivät ole päässeet tuotantoon yli JUMISSA_TUNTIA tunnissa ja joista ei ole vielä hälytetty. */
 export function jumissaYli(tilaukset, nyt = new Date(), tunnit = JUMISSA_TUNTIA) {
   const raja = new Date(nyt).getTime() - tunnit * 3600e3;
