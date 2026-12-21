@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { yrityksetPage, YRITYS_JOULU_TEKSTI } from "@/data/yrityksetPage";
 import { laskeTarjous, aikataulu, esimerkkiHinnat, joulutilausLaskuriTeksti, MALLIT, KOOT } from "../../../api/_lib/yritysmyynti.js";
 import { TILAUKSEN_MIN_KATE_EUROA } from "../../../api/_lib/vakiot.js";
-import { LOGOPAITA_HINTA, LOGOPAITA_MIN_KPL } from "../../../api/_lib/logopaita.js";
+import { LOGOPAITA_HINTA, LOGOPAITA_MIN_KPL, KANGASKASSI } from "../../../api/_lib/logopaita.js";
 import { LogoEditori, logoTarkistus, tallennaLogoValinta, type LogoValinta } from "@/components/LogoEditori";
 import { PIKKUJOULU_OLETUSHINNAT, PIKKUJOULU_POLKU } from "@/data/pikkujoulutYrityksetPage";
 
@@ -223,6 +223,7 @@ export function OmaLogo({ logo, setLogo, pyydaTarjous }: { logo: LogoValinta; se
       <p className="text-sm text-muted-foreground mb-4">
         Lataa yrityksen logo tai kirjoita teksti ja valitse, tuleeko huumoridesign mukaan. Esikatselu näyttää painatuksen paidan etupuolella.
         T-paita {eur(LOGOPAITA_HINTA)}/kpl, vähintään {LOGOPAITA_MIN_KPL} paitaa, määräalennus kuten muissa t-paidoissa. Painetaan EU:ssa.
+        {" "}Kangaskassi omalla painatuksella {eur(KANGASKASSI.hinta)}/kpl, vähintään {KANGASKASSI.minKpl} kassia, tarjouspyynnöllä.
       </p>
       <LogoEditori arvo={logo} setArvo={setLogo} tunniste="oma-logo" />
       <ul className="mt-4 grid grid-cols-3 gap-2 text-center">

@@ -3,6 +3,131 @@
 Tavoite 3 000 €/kk nettokate, alkaen joulusesongista 2026. Sisältö- ja SEO-muutokset `main`-haarassa (tuotanto),
 kassa-, tilaus-, maksu- ja tietokantamuutokset vain `oma-tausta`-haarassa. Päivitetty 27.10.2026 (uusi tausta valmiina, joulumyynti, syöte, yritysvaihto MYYJA-muuttujalla).
 
+## 21.12.2026: tarkistus- ja siivousajo sekä kaksi asiakasasiaa (commitit ad72c8b, bfcf79d ja kassihinta)
+
+**Tilaukset 24.11.-21.12. (Stripe, maksetut, ei testejä)**
+| Tilaus | Päivä | Maksettu | Printify-kulu | Kate |
+|---|---|---|---|---|
+| #0F231198 | 30.11. | 31,80 € | 17,39 € | 7,22 € |
+| #8D49BE29 | 2.12. | 31,80 € | 17,39 € | 7,22 € |
+| #9F1A60E8 | 3.12. | 50,17 € | 27,48 € | 11,49 € |
+| Yhteensä | | 113,77 € | | 25,94 € |
+
+- Printifyn API: kaikki kolme fulfilled, painotalo 30 (Tšekki, EU), toimitettu 16.12. Mikään ei ollut jumissa
+  Printifyssä, eikä korjaus vaatinut maksua.
+- **Löydös: Vercelin ajastukset eivät olleet käytössä uudessa projektissa.** Yksikään tuotantoversio 22.11.-20.12.
+  ei rekisteröinyt ajastuksia, koska build lukee ladatun vercel.json-tiedoston eikä --local-config vienyt crons-määrityksiä
+  buildiin. Siksi kanta näytti kuusi tilausta tilassa "luotu" vanhoilla virheillä, seurantaviestit ja toimituspäivät
+  puuttuivat, ja arviopyynnöt olivat estyneet.
+- **Korjattu:**
+  - julkaise-uusi.sh: yhdistetty määritys vercel.json-tiedostona julkaisun ajan, ja gitin versio palautetaan aina.
+  - scripts/ajastukset-tila.mjs tarkistaa ajastukset promoten jälkeen. Tuotannossa nyt 6/6.
+  - Valvonta: myöhäistä seurantaviestiä ei lähetetä jo toimitetulle paketille. Palautunut paketti hälyttää omistajalle,
+    eikä asiakkaalle lähde viestiä.
+  - Valvonnan ajo 21.12.: kuusi tilausta tilaan lähetetty. Viidelle toimituspäivä, ilman myöhäistä viestiä. #2ED0A626
+    merkitty palautuneeksi (alla).
+  - Arviopyynnöt lähtevät 7 päivää toimituksesta, ensimmäiset 23.12.
+
+**Joulutila (tuotanto 21.12.)**
+- Lahjakorttiviesti "Ehtii vielä jouluksi: lahjakortti perille heti sähköpostilla" näkyy oikeassa selaimessa
+  etusivulla, blogin Top 3:ssa ja tuotesivulla. /api/sahkoposti?tila=1 palauttaa lahjakortit true ja sahkoposti true.
+- scripts/lahjakorttitesti.mjs ilman veloitusta: kiitossivun koodi, PDF, saldo 35 €, kassa koodilla ja lahjakortin osto
+  Stripeen. Istunnot vanhennettu maksamatta ja testikoodit nollattu.
+- sahkoposti-tila --testi: kaikki 8 viestityyppiä (myös lahjakortti) lähtivät Resendillä kaupan omaan osoitteeseen.
+  Resend verified, DNS ok.
+- Kiinnitetyllä kellolla: 26.12. klo 23.59 lahjakorttiaika on päällä, ja 27.12. klo 0 joulutila päättyy. Rajapäivän
+  julkaisu tehdään 27.12. (launchd fi.huumorikauppa.katalogi ladattuna).
+
+**SEO**
+- Search Consolea ei saatu luettua. Rajapinta-avainta ei ole. Clauden Chrome on kirjautunut eri Google-tilille.
+  Koneen profiilikopio ohjasi Google-kirjautumisen toiselle tilille, joten ajo pysäytettiin heti eikä mitään syötetty.
+  launchd-datahaku on kaatunut 7.12. alkaen EPERM-virheeseen (ei oikeutta Chromen profiilikansioon).
+- Siksi viikoittaiset klikkaukset ja top 20:n indeksointitila jäivät tarkistamatta.
+- Liikenteen palautuminen tarkistettiin kaupan omasta käyntilaskurista (Google-lähde, kanta 1.-6.11. ja Blob-puskuri):
+  | Viikko (ma) | 2.11. | 9.11. | 16.11. | 23.11. | 30.11. | 7.12. | 14.12. |
+  |---|---|---|---|---|---|---|---|
+  | Google-käynnit | 216 | 168 | 148 | 135 | 269 | 287 | 242 |
+
+  Päiväkeskiarvot:
+  - ennen katkoa (10.-20.11.) 27,5 käyntiä päivässä
+  - katkon aikana (21.-23.11.) 0
+  - 24.-29.11. 22,5 käyntiä päivässä
+  - 30.11.-20.12. 38,0 käyntiä päivässä
+
+  Liikenne palautui ja on noin 40 % katkoa edeltänyttä korkeammalla.
+- Koriin lisäysten osuus tuotesivun katseluista:
+  - ennen 24.11. korjausta (1.-23.11.): 216 katselua, 3 lisäystä, 1,4 %
+  - korjauksen jälkeen (24.11.-20.12.): 260 katselua, 8 lisäystä, 3,1 %
+- Puskurissa on 971 siirtämätöntä tapahtumaerää. Valvonta siirtää niitä nyt ajastetusti.
+
+**Tammikuu: kevätkausi 27.12. alkaen (src/data/kampanjat.ts, campaignSchedule.ts), ei hinnanmuutoksia**
+
+| Vaihe | Aika | Etusivun nosto |
+|---|---|---|
+| uusivuosi | 27.12.-3.1. | lahjakortti heti ja eläkelahjat |
+| ystavanpaiva | 4.1.-22.1. | laskiaisen huppari ja ystävänpäivän lahjat |
+| merkkipaivat | 23.1.-31.3. | 50-, 60-vuotis- ja eläkelahjat |
+
+- Yläbanneri 27.12.-22.1.: "Laskiaiseen su 7.2. ehtii, kun tilaat viimeistään pe 15.1. Ystävänpäivään su 14.2. ehtii,
+  kun tilaat viimeistään pe 22.1." Päivät on laskettu toimitusajasta (15 arkipäivää).
+- Rajapäivien uudelleenjulkaisut 16.1. ja 23.1.
+- Uudet artikkelit Search Consolen hakulausekkeista ilman omaa sivua (vienti 23.11., 28 pv):
+  - /blogi/elakelahja-tyokaverille: noin 135 näyttöä, esim. "lahja eläkkeelle jäävälle työkaverille" ja
+    "eläkelahja työkaverille". Aiemmin sivuhakuna oppaassa hauskat-lahjat-tyokavereille-opas.
+  - /blogi/mita-lahjaksi-60-vuotiaalle-miehelle-jolla-on-jo-kaikkea: noin 85 näyttöä. Aiemmin sivuhakuna sivulla
+    /lahjat/60-vuotiaalle-miehelle, johon artikkeli linkittää.
+  - /blogi/lahja-tyttoystavalle-tai-poikaystavalle: "lahja tyttöystävälle" 50 näyttöä.
+- Testit kiinnitetyllä kellolla (src/test/kevatkausi2027.test.ts, src/data/blogKevat2027.test.ts).
+
+**Cloudflare**
+- Vanhan tiimin `_vercel`-arvot ovat `vc-domain-verify=huumorikauppa.fi,63152a5c20797d66be51,dc` ja
+  `vc-domain-verify=www.huumorikauppa.fi,1cd38cc81b9f3fc95d0a,dc`. Uuden projektin arvot f6db53b1... ja 795afe3a...
+  jäävät.
+- **Ei poistettu:** Cloudflaren istunto on vanhentunut, ja kirjautuminen vaatisi Google-tunnistautumisen.
+- Domain ja Resend ovat kunnossa: savutesti 3 UA:lla 200, Resend verified.
+
+**Julkaisut:** kaksi julkaisua julkaise-uusi.sh:lla, savutesti ok, ajastukset 6/6, IndexNow 200. Testit 2 421 läpi.
+
+### Asiakasasiat 21.12.
+
+**Jaana Veteläinen #2ED0A626 (Amatimies-huppari Musta L, 29.10., LX118005213NL)**
+- Printifyn tilaus 6ae2f932081aac01df0c775d, painotalo 26 Textildruck (Saksa). Rivin tila
+  shipment_return_to_sender, lähetetty 4.11., toimituspäivää ei ole.
+- Osoite Printifyssä on sama, jonka asiakas kirjoitti kaupan kassalla. Stripen istunto ei kerää osoitetta
+  (vain maa FI), joten Stripestä ei ole vertailukohtaa. Osoitteen oikeellisuuden voi vahvistaa vain Jaana.
+- Reklamaatio: Printifyllä ei ole reklamaatiorajapintaa, eikä Clauden käytössä ole Printifyn hallintaa.
+  Cowork tekee sen (alla).
+- Uusi tilaus valmiina, jos Printify ei korvaa tai osoitteessa oli virhe:
+  - tuote 69ab27e0d9d11928ed085814, variantti 32920 (Black / L), painotalo 26 (EU)
+  - kulu 25,48 € + toimitus 10,89 €
+  - Ei tilattu, koska Jaanan vahvistusta osoitteesta ja puhelinnumerosta ei voitu tarkistaa: liitetty Gmail on eri tili
+    kuin huumorikauppa@gmail.com.
+- **Cowork:**
+  1. Printify > Orders > 6ae2f932081aac01df0c775d > Report a problem > Returned to sender / undeliverable. Kerro, että
+     paketti saapui Suomeen 7.12. ja kuljetusliike merkitsi sen 16.12. toimittamattomaksi ja palautettavaksi. Pyydä
+     uusi lähetys Printifyn kustannuksella.
+  2. Tarkista Gmailin ketju "Tilauksen tilanne": onko Jaana vahvistanut osoitteen ja puhelinnumeron?
+     - Jos Printify hylkää reklamaation ja vahvistus on tullut, tilaus tehdään yllä olevilla tiedoilla Jaanan
+       vahvistamaan osoitteeseen. Lupa: Aarni hyväksyi kulun 21.12.
+
+**Jasmiini, Yhden naisen armeija ("Toscanan taivaan alla", 26.11.)**
+- Printifyn EU-kassi: Organic Cotton Tote Bag (blueprint 731), Textildruck Europa (Saksa).
+  - Kulu 13,00 €/kpl, haettu väliaikaisella luonnostuotteella, joka poistettiin heti.
+  - Toimitus Suomeen 7,29 + 1,19 / lisäkassi.
+  - Käsittelyaika 10 päivää.
+  - Värit Black, Classic Red ja French Navy.
+- **Hinta 29,90 €/kpl, vähintään 10 kassia.** Kate 10 kassin tilauksessa noin 8,3 €/kassi kaikkien kulujen jälkeen
+  (src/test/kangaskassi.test.ts: vähintään 7 €).
+- Vertailu: suomalaista hintaa 10 kassin omalle painatukselle ei löytynyt.
+  - Mainoslahjasivuilla painamaton luomukassi on noin 2,5 € + alv, mutta vähimmäiserä on 20 kpl ja painatus maksaa
+    erikseen (logo.ee).
+  - Kaupan painettu GOTS-kassi maksaa noin 16,75 € (Prisma).
+  - Meillä ei ole aloitusmaksua ja pienin erä on 10.
+- /yritykset: lisätty rivi "Kangaskassi omalla painatuksella 29,90 €/kpl, vähintään 10 kassia, tarjouspyynnöllä".
+  Julkaistaan seuraavassa katalogin päivittäisessä julkaisussa.
+- Vastausluonnosta ei voitu tallentaa Gmailiin, koska liitetty Gmail on eri tili. Teksti on Clauden yhteenvedossa
+  Aarnille.
+
 ## 24.11.2026 myöhäisilta: joulumyyntiajo, kaikki ajastettu (commit 7f1f5e8, tuotannossa)
 
 **Indeksointi (Search Console, URL-tarkistus 20 eniten klikatulle sivulle 28 pv, 23.11. tilannekuva)**

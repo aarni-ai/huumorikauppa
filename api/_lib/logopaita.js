@@ -21,6 +21,13 @@ export const LOGOPAITA_PRINTIFY = "LOGOPAITA";
 export const LOGOPAITA_POHJA = PERSONOITU_POHJA;
 export const LOGOPAITA_HINTA = HINNASTO.logopaita;
 export const LOGOPAITA_MIN_KPL = 10;
+/**
+ * Kangaskassi omalla painatuksella (2026-12-21, yritysasiakkaan tarjouspyyntö): tilataan tarjouspyynnöllä, ei kassalla.
+ * Printify blueprint 731 Organic Cotton Tote Bag, Textildruck Europa (Saksa, painotalo 26): kulu 13,00 €/kpl, toimitus
+ * Suomeen 7,29 + 1,19 / lisäkassi (Printifyn profiili USD, laskettu euroina varmuuden vuoksi). Kate vähintään 7 € kassia
+ * kohden pienimmässä tilauksessa (src/test/kangaskassi.test.ts).
+ */
+export const KANGASKASSI = { hinta: 29.9, minKpl: 10, blueprint: 731, painotalo: 26, kulu: 13.0, toimitusEka: 7.29, toimitusLisa: 1.19 };
 export const TEKSTI_MAX = 28;
 
 /** Logotiedosto: PNG vähintään 1000 px pidemmältä sivulta (suositus 2000 px), enintään 3 Mt; SVG enintään 1 Mt. */
