@@ -6,11 +6,13 @@ import { jouluHakuOppaat2026 } from "./blogJouluHaut2026";
 import { yritysHakuOppaat2026 } from "./blogYritysHaut2026";
 import { lahjaHakuOppaat2026A } from "./blogLahjaHaut2026A";
 import { lahjaHakuOppaat2026B } from "./blogLahjaHaut2026B";
+import { kevatOppaat2027 } from "./blogKevat2027";
 import { ILMAINEN_RAJA_TEKSTI, TOIMITUSAIKA_TEKSTI, TOIMITUSMAKSU_TEKSTI } from "@/config/toimitus";
 import { jouluLause } from "./tilauspaivat";
 import { HINTA } from "./hintatekstit";
 
 export const blogPosts: BlogPost[] = [
+  ...kevatOppaat2027,
   ...lahjaHakuOppaat2026A,
   ...lahjaHakuOppaat2026B,
   ...jouluHakuOppaat2026,

@@ -7,6 +7,7 @@ import {
   joulukalenteriNosto,
   seuraavaKalenteriVaihtoMs,
   JOULUKALENTERI_ALKU_TEKSTI,
+  ystavanpaivaLause,
   type BannerTheme,
   type JoulukalenteriNosto,
 } from "@/data/campaignSchedule";
@@ -17,6 +18,8 @@ import { BLACK_FRIDAY_PALKKI } from "@/data/kampanjat";
 import { useLahjakortitMyynnissa, useLahjakorttiSahkoposti } from "@/hooks/use-lahjakortit";
 
 export const FATHERS_DAY_LANDING_PATH = "/isanpaivalahja";
+/** Ystävänpäivän lahjat: ystävän lahjasivu (/lahjat/ystavanpaiva ohjautuu tänne, src/data/landingRoutes.ts). */
+export const YSTAVANPAIVA_POLKU = "/lahja-kaverille";
 
 interface BannerContent {
   text: string;
@@ -61,6 +64,15 @@ export const BANNER_CONTENT: Record<BannerTheme, BannerContent> = {
     linkText: "Joulun viimeiset tilauspäivät",
     href: CHRISTMAS_DEADLINE_PATH,
     className: "bg-red-900 text-white",
+  },
+  // Kevätkausi 2027 (21.12.2026): 27.12. alkaen laskiaisen ja ystävänpäivän viimeiset tilauspäivät (campaignSchedule.ts).
+  ystavanpaiva: {
+    get text() {
+      return ystavanpaivaLause();
+    },
+    linkText: "Katso lahjat ystävälle",
+    href: YSTAVANPAIVA_POLKU,
+    className: "bg-rose-950 text-white",
   },
 };
 

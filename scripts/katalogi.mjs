@@ -110,7 +110,9 @@ function keskeneraiset() {
 }
 
 /** Päivät, joina esirenderöity sisältö vaihtuu (src/data/pikkujoulutKausi.ts, src/data/tilauspaivat.ts). */
-export const RAJAPAIVAT = ["2026-11-27", "2026-12-03", "2026-12-27"];
+// Kevätkausi 2027 (21.12.2026, src/data/campaignSchedule.ts): 16.1. laskiaisen tilausaika päättyy bannerista, 23.1.
+// ystävänpäivän banneri päättyy (esirenderöidyt blogiartikkelit kantavat bannerin teeman).
+export const RAJAPAIVAT = ["2026-11-27", "2026-12-03", "2026-12-27", "2027-01-16", "2027-01-23"];
 
 /** Rajapäivän julkaisu: kerran päivässä, vain puhtaasta työpuusta (muuten yritetään seuraavalla tunnilla). */
 export function rajaJulkaisunAika(tila, paiva, kesken = []) {

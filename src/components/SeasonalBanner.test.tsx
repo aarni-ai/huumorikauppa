@@ -62,20 +62,26 @@ describe("banner schedule (Europe/Helsinki)", () => {
     expect(activeBannerTheme(fi("2026-12-01T00:00:00"))).toBe("joulu");
     expect(activeBannerTheme(fi("2026-12-02T23:59:59"))).toBe("joulu");
     expect(activeBannerTheme(fi("2026-12-03T00:00:00"))).toBeNull();
-    expect(activeBannerTheme(fi("2027-01-01T12:00:00"))).toBeNull();
+    // Kevätkausi 2027 (21.12.2026): 27.12. alkaen laskiaisen ja ystävänpäivän tilauspäivät (src/test/kevatkausi2027.test.ts).
+    expect(activeBannerTheme(fi("2026-12-26T23:59:59"))).toBeNull();
+    expect(activeBannerTheme(fi("2027-01-01T12:00:00"))).toBe("ystavanpaiva");
+    expect(activeBannerTheme(fi("2027-01-23T00:00:00"))).toBeNull();
     expect(isBeforeChristmasDeadline(fi("2026-12-02T23:59:59"))).toBe(true);
     expect(isBeforeChristmasDeadline(fi("2026-12-03T00:00:00"))).toBe(false);
   });
 
   it("slots are ordered, contiguous at the switch and non-overlapping", () => {
     for (let i = 1; i < BANNER_SCHEDULE.length; i++) {
-      expect(BANNER_SCHEDULE[i].fromMs).toBe(BANNER_SCHEDULE[i - 1].untilMs + 1);
+      // Kevätkausi 2027 alkaa vasta 27.12. (joulun lahjakorttiaika välissä): ei päällekkäisyyttä.
+      if (BANNER_SCHEDULE[i].theme === "ystavanpaiva") expect(BANNER_SCHEDULE[i].fromMs).toBeGreaterThan(BANNER_SCHEDULE[i - 1].untilMs);
+      else expect(BANNER_SCHEDULE[i].fromMs).toBe(BANNER_SCHEDULE[i - 1].untilMs + 1);
     }
     expect(nextBannerChangeMs(fi("2026-10-10T12:00:00"))).toBe(fi("2026-10-17T00:00:00"));
     expect(nextBannerChangeMs(fi("2026-11-01T12:00:00"))).toBe(fi("2026-11-23T00:00:00"));
     expect(nextBannerChangeMs(fi("2026-11-25T12:00:00"))).toBe(fi("2026-12-01T00:00:00"));
     expect(nextBannerChangeMs(fi("2026-12-01T12:00:00"))).toBe(fi("2026-12-03T00:00:00"));
-    expect(nextBannerChangeMs(fi("2026-12-03T00:00:00"))).toBeNull();
+    expect(nextBannerChangeMs(fi("2026-12-03T00:00:00"))).toBe(fi("2026-12-27T00:00:00"));
+    expect(nextBannerChangeMs(fi("2027-01-23T00:00:00"))).toBeNull();
   });
 });
 
@@ -172,7 +178,7 @@ describe("SeasonalBanner", () => {
     for (const c of Object.values(BANNER_CONTENT)) {
       expect(c.text).not.toMatch(/[–—]/);
       expect(c.linkText).not.toMatch(/^(lue lisää|tästä|klikkaa)$/i);
-      expect(c.className).toMatch(/bg-(blue|red)-9\d0 text-white/);
+      expect(c.className).toMatch(/bg-(blue|red|rose)-9\d0 text-white/);
     }
   });
 });

@@ -67,7 +67,9 @@ describe("Kampanjakalenteri: vaiheet", () => {
     for (const [hetki, vaihe] of tapaukset) expect(kampanjaVaihe(fi(hetki)), hetki).toBe(vaihe);
     expect(seuraavaKampanjaVaihtoMs(fi("2026-11-02T12:00:00"))).toBe(fi("2026-11-09T00:00:00"));
     expect(seuraavaKampanjaVaihtoMs(fi("2026-11-23T00:00:00"))).toBe(fi("2026-12-01T00:00:00"));
-    expect(seuraavaKampanjaVaihtoMs(fi("2026-12-25T00:00:00"))).toBeNull();
+    // Kevätkausi 2027 alkaa 27.12. (src/test/kevatkausi2027.test.ts).
+    expect(seuraavaKampanjaVaihtoMs(fi("2026-12-25T00:00:00"))).toBe(fi("2026-12-27T00:00:00"));
+    expect(seuraavaKampanjaVaihtoMs(fi("2027-04-01T00:00:00"))).toBeNull();
   });
 
   it("etusivun nosto vaihtuu päivän mukaan, tekstit ilman ajatusviivoja", () => {

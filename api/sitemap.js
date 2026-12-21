@@ -220,6 +220,10 @@ const CITY_SLUGS = [
 const CATEGORIES = ["t-paidat", "hupparit"];
 
 const BLOG_SLUGS = [
+  // Kevätkausi 2027 (21.12.2026, src/data/blogKevat2027.ts)
+  "elakelahja-tyokaverille",
+  "mita-lahjaksi-60-vuotiaalle-miehelle-jolla-on-jo-kaikkea",
+  "lahja-tyttoystavalle-tai-poikaystavalle",
   // Lahjahaut 2.11.2026
   "35-hauskaa-joululahjaa-miehelle-2026",
   "pikkujoululahja-alle-30-euroa-25-ideaa",

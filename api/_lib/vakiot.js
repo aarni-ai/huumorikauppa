@@ -72,6 +72,15 @@ export const KAMPANJAPAIVAT = {
    * (banneri ja etusivu) esittely-päivästä alkaen. Kulkee muiden vaiheiden rinnalla (src/data/kampanjat.ts).
    */
   joulukalenteri: { esittely: "2026-11-16", alku: "2026-12-01", loppu: "2026-12-24" },
+  /**
+   * Kevätkausi 2027 (21.12.2026, src/data/kampanjat.ts): uudenvuoden lahjat joulun jälkeen, sitten laskiaisen ja
+   * ystävänpäivän tilausaika ja lopuksi 50-, 60-vuotis- ja eläkelahjat. Laskiaissunnuntai 7.2.2027 (pääsiäinen 28.3.2027
+   * miinus 7 viikkoa), ystävänpäivä su 14.2.2027. Viimeiset tilauspäivät lasketaan toimitusajasta (campaignSchedule.ts).
+   */
+  uusivuosi: { alku: "2026-12-27", loppu: "2027-01-03" },
+  laskiainen: "2027-02-07",
+  ystavanpaiva: "2027-02-14",
+  kevatkausiLoppu: "2027-03-31",
 };
 
 /** Kategoriat, joita myydään vain toisen tuotteen lisänä (tarra yksin jättäisi katetta alle 5 €). */

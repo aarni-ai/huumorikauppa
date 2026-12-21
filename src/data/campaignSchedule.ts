@@ -142,7 +142,7 @@ export const CHRISTMAS_ORDER_END_UTC_MS = paivanLoppuUtcMs(JOULU_TILAUSPAIVA_ISO
 
 // ── Bannerin aikataulu ────────────────────────────────────────────────────────
 
-export type BannerTheme = "isanpaiva" | "joulu" | "black-friday" | "joulu-tpaidat";
+export type BannerTheme = "isanpaiva" | "joulu" | "black-friday" | "joulu-tpaidat" | "ystavanpaiva";
 
 export interface BannerSlot {
   theme: BannerTheme;
@@ -171,6 +171,32 @@ export const BLACK_FRIDAY_LOPPU_UTC_MS = paivanLoppuUtcMs(KAMPANJAPAIVAT.blackFr
  * lahjakortti (SeasonalBanner, vain kun lahjakortit ovat myynnissä). Päivät lasketaan toimitusajoista (yllä), joten
  * vanhentunutta päivää ei näytetä koskaan.
  */
+// ── Kevätkausi 2027 (2026-12-21) ─────────────────────────────────────────────
+
+/** Laskiaissunnuntai ja ystävänpäivä 2027 (api/_lib/vakiot.js KAMPANJAPAIVAT). */
+export const LASKIAINEN_ISO = KAMPANJAPAIVAT.laskiainen;
+export const YSTAVANPAIVA_ISO = KAMPANJAPAIVAT.ystavanpaiva;
+/** Viimeiset tilauspäivät: perillä viimeistään juhlaa edeltävänä arkipäivänä (pisin toimitusaika). */
+export const LASKIAINEN_TILAUSPAIVA_ISO = viimeinenTilauspaiva(LASKIAINEN_ISO);
+export const YSTAVANPAIVA_TILAUSPAIVA_ISO = viimeinenTilauspaiva(YSTAVANPAIVA_ISO);
+export const LASKIAINEN_ORDER_END_UTC_MS = paivanLoppuUtcMs(LASKIAINEN_TILAUSPAIVA_ISO);
+export const YSTAVANPAIVA_ORDER_END_UTC_MS = paivanLoppuUtcMs(YSTAVANPAIVA_TILAUSPAIVA_ISO);
+/** Kevätkauden banneri alkaa, kun joulun lahjakorttiaika päättyy (2026-12-27 klo 0 Suomen aikaa). */
+export const KEVATKAUSI_ALKU_UTC_MS = paivanAlkuUtcMs(KAMPANJAPAIVAT.uusivuosi.alku);
+
+const ilmanVuotta = (iso: string) => paivaLyhyt(iso).replace(/\.\d{4}$/, ".");
+/**
+ * Kevätkauden bannerin lause: laskiainen niin kauan kuin sen tilausaika on auki, sitten pelkkä ystävänpäivä.
+ * Esim. "Laskiaiseen su 7.2. ehtii, kun tilaat viimeistään pe 15.1. Ystävänpäivään su 14.2. ehtii, kun tilaat viimeistään pe 22.1."
+ */
+export function ystavanpaivaLause(nowMs: number = Date.now()): string {
+  const ysp = `Ystävänpäivään ${ilmanVuotta(YSTAVANPAIVA_ISO)} ehtii, kun tilaat viimeistään ${ilmanVuotta(YSTAVANPAIVA_TILAUSPAIVA_ISO)}`;
+  if (nowMs <= LASKIAINEN_ORDER_END_UTC_MS) {
+    return `Laskiaiseen ${ilmanVuotta(LASKIAINEN_ISO)} ehtii, kun tilaat viimeistään ${ilmanVuotta(LASKIAINEN_TILAUSPAIVA_ISO)} ${ysp}`;
+  }
+  return ysp;
+}
+
 const SLOTIT: BannerSlot[] = [
   {
     theme: "isanpaiva",
@@ -196,6 +222,12 @@ const SLOTIT: BannerSlot[] = [
     theme: "joulu-tpaidat",
     fromMs: CHRISTMAS_ORDER_END_UTC_MS + 1,
     untilMs: JOULU_TPAIDAT_END_UTC_MS,
+  },
+  // Kevätkausi 2027: laskiaisen ja ystävänpäivän tilauspäivät 2026-12-27 alkaen ystävänpäivän tilauspäivän loppuun.
+  {
+    theme: "ystavanpaiva",
+    fromMs: KEVATKAUSI_ALKU_UTC_MS,
+    untilMs: YSTAVANPAIVA_ORDER_END_UTC_MS,
   },
 ];
 export const BANNER_SCHEDULE: readonly BannerSlot[] = SLOTIT.filter((s) => s.untilMs >= s.fromMs);

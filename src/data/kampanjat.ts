@@ -24,13 +24,18 @@ import { KAMPANJAPAIVAT, TPAITAPARI_KAMPANJA } from "../../api/_lib/vakiot.js";
 import {
   JOULU_TILAUSPAIVA_ISO,
   JOULU_TPAIDAT_ISO,
+  LASKIAINEN_ISO,
+  LASKIAINEN_TILAUSPAIVA_ISO,
+  YSTAVANPAIVA_ISO,
+  YSTAVANPAIVA_TILAUSPAIVA_ISO,
   paivaLyhyt,
   paivanAlkuUtcMs,
   paivanLoppuUtcMs,
 } from "./campaignSchedule.js";
 import { isanpaivaLause, jouluLause } from "./tilauspaivat.js";
+import { TOIMITUSAIKA_TEKSTI } from "../config/toimitus.js";
 
-export type KampanjaVaiheId = "isanpaiva" | "joulu" | "black-friday" | "joulu-takaraja" | "lahjakortti";
+export type KampanjaVaiheId = "isanpaiva" | "joulu" | "black-friday" | "joulu-takaraja" | "lahjakortti" | "uusivuosi" | "ystavanpaiva" | "merkkipaivat";
 
 export interface KampanjaVaihe {
   id: KampanjaVaiheId;
@@ -55,6 +60,19 @@ export const KAMPANJAVAIHEET: readonly KampanjaVaihe[] = [
   { id: "lahjakortti", alku: lisaaPaivia(JOULU_TPAIDAT_ISO, 1), loppu: KAMPANJAPAIVAT.lahjakorttiLoppu },
 ];
 
+/**
+ * Kevätkausi 2027 (2026-12-21): alkaa 2026-12-27, kun joulun lahjakorttiaika on päättynyt (joulupäivinä ei vaihetta).
+ *   uusivuosi      2026-12-27 - 2027-01-03              uudenvuoden lahjat (lahjakortti heti) ja merkkipäivät
+ *   ystavanpaiva   4.1.-YSTAVANPAIVA_TILAUSPAIVA_ISO     laskiaisen ja ystävänpäivän viimeiset tilauspäivät
+ *   merkkipaivat   seuraava päivä-31.3.                 50-, 60-vuotis- ja eläkelahjat
+ * Ei hintoja eikä kampanjahintoja: vain nostot ja linkit nykyisiin sivuihin.
+ */
+export const KEVATKAUSI_VAIHEET: readonly KampanjaVaihe[] = [
+  { id: "uusivuosi", alku: KAMPANJAPAIVAT.uusivuosi.alku, loppu: KAMPANJAPAIVAT.uusivuosi.loppu },
+  { id: "ystavanpaiva", alku: lisaaPaivia(KAMPANJAPAIVAT.uusivuosi.loppu, 1), loppu: YSTAVANPAIVA_TILAUSPAIVA_ISO },
+  { id: "merkkipaivat", alku: lisaaPaivia(YSTAVANPAIVA_TILAUSPAIVA_ISO, 1), loppu: KAMPANJAPAIVAT.kevatkausiLoppu },
+];
+
 /** Joulukalenteri (api/_lib/joulukalenteri.js): kulkee vaiheiden rinnalla, ei ole osa KAMPANJAVAIHEET-ketjua. */
 export const JOULUKALENTERI_VAIHE = {
   id: "joulukalenteri" as const,
@@ -68,13 +86,15 @@ const HELSINKI_PAIVA = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Hels
 export const helsinginPaiva = (nowMs: number): string => HELSINKI_PAIVA.format(new Date(nowMs));
 
 /** Vaihe annettuna hetkenä (Suomen päivän mukaan) tai null. */
-export function kampanjaVaihe(nowMs: number = Date.now(), vaiheet: readonly KampanjaVaihe[] = KAMPANJAVAIHEET): KampanjaVaiheId | null {
+const KAIKKI_VAIHEET: readonly KampanjaVaihe[] = [...KAMPANJAVAIHEET, ...KEVATKAUSI_VAIHEET];
+
+export function kampanjaVaihe(nowMs: number = Date.now(), vaiheet: readonly KampanjaVaihe[] = KAIKKI_VAIHEET): KampanjaVaiheId | null {
   const p = helsinginPaiva(nowMs);
   return vaiheet.find((v) => p >= v.alku && p <= v.loppu)?.id ?? null;
 }
 
 /** Seuraava vaiheen vaihtumishetki (UTC ms, keskiyö Suomen aikaa) tai null. */
-export function seuraavaKampanjaVaihtoMs(nowMs: number, vaiheet: readonly KampanjaVaihe[] = KAMPANJAVAIHEET): number | null {
+export function seuraavaKampanjaVaihtoMs(nowMs: number, vaiheet: readonly KampanjaVaihe[] = KAIKKI_VAIHEET): number | null {
   const rajat = vaiheet.flatMap((v) => [paivanAlkuUtcMs(v.alku), paivanLoppuUtcMs(v.loppu) + 1]).filter((t) => t > nowMs);
   return rajat.length ? Math.min(...rajat) : null;
 }
@@ -164,6 +184,39 @@ export function kampanjaNosto(nowMs: number = Date.now()): KampanjaNostonSisalto
         teksti: "Joulun tilausaika päättyi, mutta lahjakortin koodi ja tulostettava PDF ovat valmiina heti maksun jälkeen.",
         linkki: { polku: "/lahjakortti", teksti: "Osta lahjakortti" },
         vaatiiLahjakortin: true,
+      };
+    case "uusivuosi":
+      return {
+        vaihe,
+        otsikko: "Uudenvuoden lahja",
+        teksti: "Lahjakortin koodi ja tulostettava PDF ovat valmiina heti maksun jälkeen. Paidat ja hupparit tammikuun synttäreille ja eläkejuhliin painetaan tilauksesta.",
+        linkki: { polku: "/lahjakortti", teksti: "Osta lahjakortti" },
+        lisalinkki: { polku: "/elakelahjat", teksti: "Eläkelahjat" },
+        vaatiiLahjakortin: true,
+      };
+    case "ystavanpaiva": {
+      const tanaan = helsinginPaiva(nowMs);
+      const laskiainenAuki = tanaan <= LASKIAINEN_TILAUSPAIVA_ISO;
+      const ysp = `Ystävänpäivään ${ilmanVuotta(YSTAVANPAIVA_ISO)} ehtii, kun tilaat viimeistään ${ilmanVuotta(YSTAVANPAIVA_TILAUSPAIVA_ISO)}`;
+      return {
+        vaihe,
+        otsikko: laskiainenAuki ? "Laskiainen ja ystävänpäivä" : "Ystävänpäivän lahjat",
+        teksti: laskiainenAuki
+          ? `Lämmin huppari laskiaisen pulkkamäkeen ehtii ${ilmanVuotta(LASKIAINEN_ISO)} mennessä, kun tilaat viimeistään ${ilmanVuotta(LASKIAINEN_TILAUSPAIVA_ISO)} ${ysp}`
+          : ysp,
+        linkki: { polku: "/lahja-kaverille", teksti: "Lahjat ystävälle" },
+        lisalinkki: laskiainenAuki
+          ? { polku: "/kategoria/hupparit", teksti: "Hupparit" }
+          : { polku: "/blogi/lahja-tyttoystavalle-tai-poikaystavalle", teksti: "Lahja tyttöystävälle tai poikaystävälle" },
+      };
+    }
+    case "merkkipaivat":
+      return {
+        vaihe,
+        otsikko: "50-, 60-vuotis- ja eläkelahjat",
+        teksti: `Hauskat paidat ja hupparit pyöreisiin vuosiin ja eläkejuhliin. Painamme jokaisen tilauksesta, ja paketti on perillä ${TOIMITUSAIKA_TEKSTI} arkipäivässä.`,
+        linkki: { polku: "/50-vuotislahja", teksti: "50-vuotislahjat" },
+        lisalinkki: { polku: "/60-vuotislahja", teksti: "60-vuotislahjat" },
       };
     default:
       return null;
