@@ -3,6 +3,111 @@
 Tavoite 3 000 €/kk nettokate, alkaen joulusesongista 2026. Sisältö- ja SEO-muutokset `main`-haarassa (tuotanto),
 kassa-, tilaus-, maksu- ja tietokantamuutokset vain `oma-tausta`-haarassa. Päivitetty 27.10.2026 (uusi tausta valmiina, joulumyynti, syöte, yritysvaihto MYYJA-muuttujalla).
 
+## 22.12.2026: yöajo, kassan pudotus, kevään SEO ja abipaidat (commit b00e40a, EI VIELÄ TUOTANNOSSA)
+
+**Julkaisu pysähtyi:** Vercel CLI kirjautui ulos klo 0.41 (`~/Library/Application Support/com.vercel.cli/auth.json` tyhjä),
+joten `scripts/julkaise-uusi.sh` pysähtyi esitestauksen jälkeen vaiheeseen 2/3 ("No existing credentials found").
+Commit b00e40a on pushattu `main`- ja `oma-tausta`-haaroihin. Tuotannossa on yhä 21.12. julkaisu (dpl_G1cJqdPL).
+Myös katalogin päivittäinen launchd-julkaisu tarvitsee kirjautumisen. **Aarni:** `npx vercel login`, sitten
+`bash scripts/julkaise-uusi.sh` (sisältää savutestin ja ajastusten 6/6-tarkistuksen).
+
+### 1. Kassan pudotus (oma tilasto, Blob-erät 30.11.-21.12.)
+
+| Vaihe | Kirjauksia |
+|---|---|
+| Tuotesivu (suppilo) | 154 (tuotesivun näyttöjä seurannassa 229) |
+| Koriin | 5 (tuotesivun seurannassa 7) |
+| Kassalle | 2 |
+| Maksuun (klikkaus) | 0 |
+| Maksettu tilaus (Stripe) | 3 (30.11., 2.12., 3.12.) |
+
+- Suurin pudotus on tuotesivulta koriin: noin 3 % tuotesivun katsojista lisää koriin. Kassalta maksuun kirjaus
+  jää vajaaksi (0 klikkausta, 3 maksettua), joten loppupään luvut ovat alarajoja.
+- Koon esivalintatesti 24.11.-20.12.: versio a (koko valitaan itse) 7 koriinlisäystä / 106 näyttöä, versio b
+  (L esivalittu) 1 / 154. Ennen 24.11. a 0 / 66, b 3 / 46. Testi päätetty versioon a (src/lib/abTestit.ts PAATTYNEET).
+- Playwright tuotannossa (iPhone 13 ja Pixel 7 Chromiumilla, tietokone 1366 px, testitila ei kirjaudu tilastoon):
+  - LCP tuotesivulla 0,4-1,5 s, kori 0,8-1,7 s, kassa 0,7-0,9 s.
+  - Lisää koriin -nappi näkyy ensimmäisessä näkymässä kaikilla laitteilla, kiinteä ostopalkki mobiilissa.
+  - Toimitusmaksu 6,90 € ja ilmaisen toimituksen raja näkyvät tuotesivulla, korissa ("Vielä 1 tuote ilmaiseen
+    toimitukseen") ja kassalla ennen maksua.
+  - Kassan kentät: etunimi, sukunimi, sähköposti, puhelin, katuosoite, postinumero, toimipaikka. Kumppanikoodi,
+    lahjakortti ja eri vastaanottaja ovat suljettuina. Ei turhia pakollisia kenttiä.
+  - Stripen maksutapakonfiguraatio (API, vain luku): kortti, Apple Pay, Google Pay, Klarna, MobilePay ja Link päällä.
+- Korjattu:
+  - Koon esivalintatesti päättyi versioon a.
+  - Kassan yhteenvetoon kehotus "Lisää 1 tuote, niin toimitus on ilmainen" ja linkki koriin (src/lib/ostoskori.ts
+    kassanToimitusKehotus).
+  - Kassan yhteenvedon hinnat pilkulla (24,90 € eikä 24.90 €).
+- Havainto, ei muutettu: kassan teksti lupaa Klarnan, mutta Klarna tarjotaan vain, kun tilauksen kate on vähintään 7 €
+  Klarnan kululla (api/_lib/maksutavat.js). Yhden 24,90 €:n paidan tilauksessa Klarnaa ei näytetä Stripen sivulla.
+
+### 2. SEO, AEO ja GEO
+
+Lähde: **.cowork/syote/2026-11-23-search-console-28-pv.csv ja -sivut-28-pv.csv** (Search Consolen API ei ole
+käytössä: ei tunnuksia koneella) sekä kaupan oma laskuri. Hakusanoja, joilla yli 30 näyttöä ja sijoitus 8-30: 88.
+
+Uudet sivut (suora vastaus H1:n alla, Top 3 Lisää koriin -painikkeella, FAQ + FAQPage, Product-skeemat blogipohjasta):
+
+| Sivu | Hakusanat (näyttöä 28 pv, sijoitus) |
+|---|---|
+| /blogi/laksiaislahja-tyokaverille | läksiäislahja työkaverille 83 (21,9), työkaverille läksiäislahja 35, paras läksiäislahja 35 |
+| /blogi/30v-lahja-naiselle-ja-miehelle | 30v lahja 31 (15,9), 30v lahja naiselle 41 (8,3); miesten sivu /lahjat/30-vuotiaalle-miehelle linkitetty |
+| /blogi/40v-lahja-naiselle-ja-miehelle | 40v lahja 19 (20,6), 40v lahja naiselle 18, hauska 40v lahja 24 |
+| /blogi/elakelahja-tyontekijalle | eläkelahja 87 (16,1), eläköitymislahja 35 (28,7), eläkelahja työntekijälle 34 (11,3) |
+| /blogi/abipaidat-penkkareihin-2027 | abipaidat 22 (40,6), abivaatteet 11, abihupparit 10, abipaita 9 |
+
+Laajennetut sivut:
+- /blogi/hauska-lahja-opettajalle: kirjoitettu uudelleen kevätjuhlan näkökulmasta (ennen alle 100 sanaa), 7 opettajapaitaa,
+  FAQ, suora vastaus. Hakusana lahja opettajalle 45 (18,6).
+- /blogi/hauskat-valmistujaislahjat-2026: kirjoitettu uudelleen, koska siinä oli vanha hupparihinta (49,90-59,90 €)
+  ja tuotteita, joita ei ole valikoimassa. Nyt alakohtaiset paidat (sairaanhoitaja, insinööri, sähköasentaja, kokki
+  ym.), FAQ, suora vastaus. Hakusanat valmistujaislahja 161 (40,3), valmistujaislahjat 90 (18,9), naiselle 81 (26,1).
+- Suora vastaus H1:n alle myös 21.12. kevätblogeille (eläkelahja työkaverille, 60v, tyttö- tai poikaystävä).
+
+Sisäiset linkit: "Lue myös" -osio 9 vanhaan top-blogiin (src/data/blogLueMyos.ts), esim. lahja-miehelle-30v-40v-50v-60v
+(127 klikkausta) -> 30v, 40v ja 60v; hauskimmat-elakelahjat -> eläkelahjat ja läksiäislahja; hauskat-lahjat-tyokavereille
+-> läksiäislahja.
+
+Title ja meta (CTR alle 3 %, sijoitus alle 10, vähintään 50 näyttöä: 13 sivua):
+- Uudistettu: /tuote/oispa-kaljaa-t-paita (title oli ilman brändiä), /lahjat/30-vuotiaalle-miehelle (lisätty "lahja
+  30-vuotiaalle miehelle", "30v lahja miehelle" pysyy alussa), /blogi/pikkujouluasu-2026 ja /blogi/pikkujoulu-teema-ideat
+  (vuosiluku pois, pääsana alussa).
+- Ei muutettu: tonnin seteli, ICE AATANA t-paita ja huppari, kalju ja museokamaa uudistettiin jo 24.11., ja SC-vienti
+  päättyy 23.11., joten uudesta tekstistä ei ole vielä dataa. Neljä mukia ja /hauskat-hupparit ohjautuvat muualle.
+
+### 3. Abipaidat
+
+- /abipaidat ja kaikki 20 kaupunkisivua: 200, oikea H1, ryhmähinnat (37,90-33,90 €, 3XL-5XL +2 €), oma teksti,
+  kokotaulukko, takaraja ja huumorikauppa@gmail.com näkyvät (Playwright, mobiili).
+- Lisätty "Näin tilaatte abipaidat" -ohje kaikille abisivuille (src/components/AbiTilausohje.tsx), luvut vakioista.
+- Viimeinen tilauspäivä **to 14.1.2027**: penkkarit to 18.2.2027, paidat perillä 10 arkipäivää ennen (to 4.2.2027),
+  Printifyn enimmäistoimitusaika 15 arkipäivää (src/data/ryhmapaidat.ts).
+- Drive: koneen Drive-yhteys ei ole huumorikauppa@gmail.com-tili, eikä taulukoita abit-kierros1-4 löydy siitä.
+  Taulukoita ei siksi luotu Driveen, eikä merkintää "CC VALMIS 22.12." tehty. Taulukot ovat koneella:
+  - `.cowork/huumorikauppa-abit-kierros5.csv`: 108 lukiota, jokainen sähköposti tarkistettu lähdesivulta (HTML,
+    selainrenderöinti tai PDF-teksti), linkki kaupunkisivulle 38 lukiolla, muille /abipaidat. Ensimmäinen solu
+    "CC TARKISTETTU 22.12." (osoitteet ja linkit). Suuret kaupungit listan lopussa.
+  - `.cowork/huumorikauppa-abit-seurannat-k1-4.csv`: seurantaviestin pohja. Rivejä ei voitu tehdä ilman kierrosten
+    1-4 taulukoita ja Gmailin vastauksia, joten ensimmäinen solu on "EI TARKISTETTU".
+
+**Cowork:** vie molemmat CSV:t Googlen taulukoiksi huumorikauppa@gmail.com-Driven Huumorikauppa-kansioon nimillä
+huumorikauppa-abit-kierros5 ja huumorikauppa-abit-seurannat-k1-4. Poista kierros5:stä lukiot, jotka ovat kierroksilla
+1-4, ja jätä 90 ensimmäistä. Täytä seurannat-taulukko kierrosten 1-4 lukioista, jotka eivät ole vastanneet
+(seurantaviesti samaan ketjuun). Luo lopuksi tiedosto "CC VALMIS 22.12.".
+
+### 4. Automaatiot
+
+- Kevätkausi 27.12.: testit kiinnitetyllä kellolla läpi (src/test/kevatkausi2027.test.ts, SeasonalBanner).
+- Arvostelupyynnöt: kuivaharjoitus 22.12. näyttää 2 erääntynyttä arviopyyntöä, ja ajastus (joka toinen tunti) lähettää
+  ne. Joulukuun tilaukset toimitettiin 16.12., joten niiden pyynnöt erääntyvät 23.12. (7 pv toimituksesta).
+- Ajastukset 6/6 tarkistettu 21.12. tuotantojulkaisussa, joka on yhä tuotannossa. Uusi tarkistus API:sta vaatii
+  Vercel-kirjautumisen.
+- Sähköposti: Resend verified, reitti resend, markkinointi päällä.
+
+### 5. Testit
+
+2 474 testiä läpi, 1 ohitettu; tsc puhdas. Uudet testit: kassanPudotus, abiTilausohje, blogLueMyos, blogKevat2027b.
+
 ## 21.12.2026: tarkistus- ja siivousajo sekä kaksi asiakasasiaa (commitit ad72c8b, bfcf79d ja kassihinta)
 
 **Tilaukset 24.11.-21.12. (Stripe, maksetut, ei testejä)**
